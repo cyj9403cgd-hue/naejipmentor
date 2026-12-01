@@ -1,0 +1,7 @@
+# 홈페이지에 필요한 파일만 올립니다
+/*
+!/.gitignore
+!/index.html
+!/faq.html
+!/policy.html
+!/assets/
