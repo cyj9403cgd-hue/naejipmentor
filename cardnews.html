@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>카드뉴스 생성기 | 내집멘토부동산</title>
+  <meta name="robots" content="noindex">
+  <script src="https://cdn.tailwindcss.com/3.4.16?plugins=forms"></script>
+  <script src="assets/tw-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    body{font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;font-size:inherit}
+    details summary::-webkit-details-marker{display:none}
+    canvas{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.08)}
+    .theme-btn.on{outline:2px solid #141414;outline-offset:2px}
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">멘</span>
+        <span class="font-headline text-title-lg whitespace-nowrap">내집멘토부동산</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="index.html#listings" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">매물</a>
+        <a href="index.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">회사소개</a>
+        <a href="faq.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">FAQ</a>
+        <a href="index.html#office" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">오시는길</a>
+        <a href="blog.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">블로그 스튜디오</a>
+        <a href="cardnews.html" class="font-label text-label-lg text-on-surface border-b-2 border-primary">카드뉴스 생성기</a>
+      </nav>
+      <a href="tel:01029778542" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg whitespace-nowrap"><span class="material-symbols-outlined" aria-hidden="true">call</span><span class="hidden sm:inline">010-2977-8542</span></a>
+    </div>
+    <nav class="lg:hidden flex gap-5 overflow-x-auto px-gutter-md pb-2 -mt-1 whitespace-nowrap">
+      <a href="index.html" class="font-label text-label-md text-on-surface-variant">홈</a>
+      <a href="index.html#listings" class="font-label text-label-md text-on-surface-variant">매물</a>
+      <a href="faq.html" class="font-label text-label-md text-on-surface-variant">FAQ</a>
+      <a href="index.html#office" class="font-label text-label-md text-on-surface-variant">오시는길</a>
+      <a href="blog.html" class="font-label text-label-md text-on-surface-variant">블로그 스튜디오</a>
+      <a href="cardnews.html" class="font-label text-label-md text-on-surface font-bold">카드뉴스 생성기</a>
+    </nav>
+  </header>
+
+  <main class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-8 md:py-12">
+    <div class="flex flex-col gap-2 mb-6">
+      <span class="inline-flex self-start px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm">대표 전용 도구</span>
+      <h1 class="font-display text-display-lg-mobile md:text-headline-lg">카드뉴스 생성기</h1>
+      <p class="font-body text-body-md text-on-surface-variant">주제를 입력하면 인스타그램용 카드뉴스 이미지(PNG)와 게시글 문구를 만들어 드립니다. 문장은 만든 뒤에도 바로 고칠 수 있습니다.</p>
+    </div>
+
+    <!-- API 키 -->
+    <details id="keyBox" open class="bg-surface border border-outline-variant rounded-md mb-6">
+      <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none">
+        <span class="flex items-center gap-2 font-title text-title-md"><span class="material-symbols-outlined" aria-hidden="true">key</span>Claude API 키</span>
+        <span id="keyState" class="font-label text-label-md"></span>
+      </summary>
+      <div class="px-5 pb-5 flex flex-col gap-3 border-t border-outline-variant pt-4">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-로 시작하는 키를 붙여넣으세요" class="flex-1 rounded border-outline-variant focus:border-secondary focus:ring-secondary">
+          <button id="saveKey" class="px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">저장</button>
+          <button id="clearKey" class="px-5 py-2.5 rounded border border-outline-variant font-label text-label-lg">삭제</button>
+        </div>
+        <p class="font-body text-label-md text-on-surface-variant">블로그 스튜디오와 같은 키를 씁니다. 키는 이 컴퓨터의 브라우저에만 저장되고 Claude API로만 전송됩니다.</p>
+      </div>
+    </details>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- 입력 -->
+      <form id="form" class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-4 lg:sticky lg:top-24">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-title text-title-md">주제 <span class="text-error">*</span></span>
+          <textarea id="topic" rows="3" required placeholder="예) 전세 계약 전 꼭 확인할 5가지" class="rounded border-outline-variant focus:border-secondary focus:ring-secondary"></textarea>
+        </label>
+        <div class="flex flex-wrap gap-1.5" id="ideas"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-title text-title-md">장수</span>
+            <select id="count" class="rounded border-outline-variant focus:border-secondary focus:ring-secondary"><option value="5">5장</option><option value="7" selected>7장</option><option value="10">10장</option></select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-title text-title-md">크기</span>
+            <select id="ratio" class="rounded border-outline-variant focus:border-secondary focus:ring-secondary"><option value="1350">세로 4:5 (1080×1350)</option><option value="1080">정사각 1:1 (1080×1080)</option></select>
+          </label>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class="font-title text-title-md">색상</span>
+          <div class="flex gap-2" id="themes">
+            <button type="button" data-t="yellow" class="theme-btn on flex-1 py-2.5 rounded bg-primary text-on-primary font-label text-label-md">노랑</button>
+            <button type="button" data-t="black" class="theme-btn flex-1 py-2.5 rounded bg-secondary text-primary font-label text-label-md">검정</button>
+            <button type="button" data-t="white" class="theme-btn flex-1 py-2.5 rounded bg-surface border border-outline-variant font-label text-label-md">화이트</button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-title text-title-md">참고 자료 <span class="font-body text-label-md text-on-surface-variant">(실제 시세·메모, 선택)</span></span>
+          <textarea id="facts" rows="3" placeholder="여기에 적은 숫자만 카드에 사용합니다." class="rounded border-outline-variant focus:border-secondary focus:ring-secondary"></textarea>
+        </label>
+        <button id="go" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90"><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>카드뉴스 만들기</button>
+        <button id="sample" type="button" class="font-label text-label-md text-on-surface-variant underline self-start">키 없이 디자인 미리보기</button>
+        <p id="err" class="hidden font-body text-body-sm text-error"></p>
+      </form>
+
+      <!-- 결과 -->
+      <section class="lg:col-span-8 flex flex-col gap-4">
+        <div id="empty" class="bg-surface border border-dashed border-outline-variant rounded-md p-10 text-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[40px]" aria-hidden="true">view_carousel</span>
+          <p class="font-body text-body-md mt-2">왼쪽에 주제를 입력하고 [카드뉴스 만들기]를 누르세요.</p>
+        </div>
+        <div id="result" class="hidden flex flex-col gap-4">
+          <div class="flex flex-wrap gap-2">
+            <button id="dlAll" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg"><span class="material-symbols-outlined" aria-hidden="true">download</span>전체 이미지 내려받기</button>
+            <button id="copyCap" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-surface border border-secondary font-label text-label-lg"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span>게시글 문구 복사</button>
+            <button id="regen" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-surface border border-outline-variant font-label text-label-lg">다시 만들기</button>
+          </div>
+          <p id="msg" class="hidden font-label text-label-md text-success"></p>
+          <div class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+            <span class="font-title text-title-md">인스타그램 게시글 문구</span>
+            <textarea id="caption" rows="6" class="rounded border-outline-variant focus:border-secondary focus:ring-secondary font-body text-body-sm"></textarea>
+          </div>
+          <div id="slides" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+    </div>
+    <p class="font-body text-label-md text-on-surface-variant mt-10">인스타그램은 외부 프로그램에서 일반 계정으로 자동 게시하는 기능을 제공하지 않아, 이미지를 내려받아 앱에서 여러 장 선택해 올리시면 됩니다. 게시 전 사실관계와 수치를 꼭 확인하세요.</p>
+  </main>
+
+  <script src="assets/ai.js"></script>
+  <script>
+  (function () {
+    NM.bindKeyBox();
+    var $ = function (id) { return document.getElementById(id); };
+    var ideas = ["전세 계약 전 꼭 확인할 5가지", "중개보수, 얼마나 내야 할까?", "둔포 이지더원 9개 단지 한눈에", "첫 내 집 마련 잔금 체크리스트", "계약금·가계약금 차이"];
+    $("ideas").innerHTML = ideas.map(function (t) { return '<button type="button" class="px-2.5 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-sm hover:border-secondary">' + t + '</button>'; }).join("");
+    $("ideas").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") $("topic").value = e.target.textContent; });
+
+    var THEMES = {
+      yellow: { bg: "#F5C518", ink: "#141414", sub: "#3A3220", accent: "#141414", accentInk: "#F5C518", chip: "#141414", chipInk: "#F5C518", line: "rgba(20,20,20,.18)" },
+      black:  { bg: "#141414", ink: "#FFFFFF", sub: "#C9C6BD", accent: "#F5C518", accentInk: "#141414", chip: "#F5C518", chipInk: "#141414", line: "rgba(255,255,255,.18)" },
+      white:  { bg: "#FFFFFF", ink: "#141414", sub: "#4C463A", accent: "#F5C518", accentInk: "#141414", chip: "#141414", chipInk: "#FFFFFF", line: "rgba(20,20,20,.12)" }
+    };
+    var theme = "yellow", data = null;
+    $("themes").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      theme = b.dataset.t;
+      $("themes").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      if (data) drawAll();
+    });
+    $("ratio").addEventListener("change", function () { if (data) drawAll(); });
+
+    var FONT = '"Noto Sans KR","Malgun Gothic",sans-serif';
+    function wrap(ctx, text, maxW) {
+      var out = [];
+      String(text || "").split("\n").forEach(function (para) {
+        var words = para.split(" "), line = "";
+        words.forEach(function (w) {
+          var test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width <= maxW) { line = test; return; }
+          if (line) out.push(line);
+          if (ctx.measureText(w).width <= maxW) { line = w; return; }
+          line = "";
+          for (var i = 0; i < w.length; i++) { var t2 = line + w[i]; if (ctx.measureText(t2).width > maxW) { out.push(line); line = w[i]; } else line = t2; }
+        });
+        out.push(line);
+      });
+      return out;
+    }
+    function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    // 글자 크기를 줄여가며 높이에 맞춰 그리기
+    function fitBlock(ctx, text, weight, size, minSize, maxW, maxH, lh) {
+      var lines;
+      for (var s = size; s >= minSize; s -= 2) {
+        ctx.font = weight + " " + s + "px " + FONT;
+        lines = wrap(ctx, text, maxW);
+        if (lines.length * s * lh <= maxH) return { size: s, lines: lines };
+      }
+      return { size: minSize, lines: lines };
+    }
+
+    function draw(cv, s, i, n) {
+      var W = 1080, H = +$("ratio").value, T = THEMES[theme], P = 92;
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = "top";
+      // 상단: 로고 + 페이지
+      ctx.fillStyle = T.accent; rr(ctx, P, P - 20, 56, 56, 10); ctx.fill();
+      ctx.fillStyle = T.accentInk; ctx.font = "700 30px " + FONT; ctx.textAlign = "center"; ctx.fillText("멘", P + 28, P - 7);
+      ctx.textAlign = "left"; ctx.fillStyle = T.ink; ctx.font = "700 30px " + FONT; ctx.fillText("내집멘토부동산", P + 74, P - 6);
+      ctx.textAlign = "right"; ctx.fillStyle = T.sub; ctx.font = "500 28px " + FONT; ctx.fillText((i + 1) + " / " + n, W - P, P - 4);
+      ctx.textAlign = "left";
+      // 하단
+      ctx.fillStyle = T.line; ctx.fillRect(P, H - P - 30, W - P * 2, 2);
+      ctx.fillStyle = T.sub; ctx.font = "500 26px " + FONT;
+      ctx.fillText("@내집마련멘토", P, H - P - 6);
+      ctx.textAlign = "right"; ctx.fillText("010-2977-8542", W - P, H - P - 6); ctx.textAlign = "left";
+
+      var top = P + 110, bottom = H - P - 60, maxW = W - P * 2, y;
+      if (s.kind === "cover") {
+        y = top + (H > 1100 ? 120 : 40);
+        if (s.kicker) {
+          ctx.font = "700 32px " + FONT; var kw = ctx.measureText(s.kicker).width + 44;
+          ctx.fillStyle = T.chip; rr(ctx, P, y, kw, 60, 30); ctx.fill();
+          ctx.fillStyle = T.chipInk; ctx.fillText(s.kicker, P + 22, y + 12); y += 100;
+        }
+        var tb = fitBlock(ctx, s.title, "900", 104, 64, maxW, (bottom - y) * 0.62, 1.22);
+        ctx.fillStyle = T.ink; ctx.font = "900 " + tb.size + "px " + FONT;
+        tb.lines.forEach(function (l) { ctx.fillText(l, P, y); y += tb.size * 1.22; });
+        y += 36; ctx.fillStyle = T.accent === T.bg ? T.ink : T.accent; ctx.fillRect(P, y, 120, 10); y += 50;
+        var bb = fitBlock(ctx, s.body, "500", 40, 28, maxW, bottom - y, 1.5);
+        ctx.fillStyle = T.sub; ctx.font = "500 " + bb.size + "px " + FONT;
+        bb.lines.forEach(function (l) { ctx.fillText(l, P, y); y += bb.size * 1.5; });
+      } else if (s.kind === "cta") {
+        y = top + (H > 1100 ? 90 : 20);
+        var t2 = fitBlock(ctx, s.title, "900", 84, 56, maxW, 320, 1.25);
+        ctx.fillStyle = T.ink; ctx.font = "900 " + t2.size + "px " + FONT;
+        t2.lines.forEach(function (l) { ctx.fillText(l, P, y); y += t2.size * 1.25; });
+        y += 30;
+        var b2 = fitBlock(ctx, s.body, "500", 38, 28, maxW, 220, 1.5);
+        ctx.fillStyle = T.sub; ctx.font = "500 " + b2.size + "px " + FONT;
+        b2.lines.forEach(function (l) { ctx.fillText(l, P, y); y += b2.size * 1.5; });
+        var boxH = 300, by = bottom - boxH;
+        ctx.fillStyle = theme === "yellow" ? "#141414" : T.accent; rr(ctx, P, by, maxW, boxH, 28); ctx.fill();
+        var bi = theme === "yellow" ? "#F5C518" : "#141414";
+        ctx.fillStyle = bi; ctx.font = "700 32px " + FONT; ctx.fillText("상담 문의 · 대표공인중개사 최다연", P + 48, by + 44);
+        ctx.font = "900 76px " + FONT; ctx.fillText("010-2977-8542", P + 48, by + 98);
+        ctx.font = "500 28px " + FONT; ctx.fillText("충남 아산시 둔포면 아산밸리중앙로 58-5", P + 48, by + 200);
+        ctx.fillText("등록번호 44200-2026-00072", P + 48, by + 240);
+      } else {
+        y = top + 10;
+        ctx.fillStyle = theme === "white" ? "#F5C518" : T.accent; ctx.font = "900 88px " + FONT;
+        if (theme === "white") { ctx.fillStyle = "#141414"; }
+        ctx.fillText(String(i).padStart(2, "0"), P, y); y += 120;
+        var t3 = fitBlock(ctx, s.title, "900", 72, 48, maxW, 280, 1.25);
+        ctx.fillStyle = T.ink; ctx.font = "900 " + t3.size + "px " + FONT;
+        t3.lines.forEach(function (l) { ctx.fillText(l, P, y); y += t3.size * 1.25; });
+        y += 34;
+        var bullets = (s.bullets || []).filter(Boolean);
+        var text = (s.body || "") + (bullets.length ? (s.body ? "\n" : "") + bullets.map(function (b) { return "• " + b; }).join("\n") : "");
+        var b3 = fitBlock(ctx, text, "500", 42, 28, maxW - 10, bottom - y, 1.55);
+        ctx.font = "500 " + b3.size + "px " + FONT;
+        b3.lines.forEach(function (l) {
+          if (l.indexOf("• ") === 0) { ctx.fillStyle = T.ink; ctx.font = "700 " + b3.size + "px " + FONT; }
+          else { ctx.fillStyle = T.sub; ctx.font = "500 " + b3.size + "px " + FONT; }
+          ctx.fillText(l, P, y); y += b3.size * 1.55;
+        });
+      }
+    }
+
+    var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function buildEditors() {
+      var n = data.slides.length;
+      $("slides").innerHTML = data.slides.map(function (s, i) {
+        return '<div class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3" data-i="' + i + '">' +
+          '<canvas></canvas>' +
+          '<div class="flex items-center justify-between"><span class="font-title text-title-md">' + (i + 1) + '장 · ' + ({ cover: "표지", cta: "마무리", content: "본문" }[s.kind] || "본문") + '</span>' +
+          '<button type="button" class="dl inline-flex items-center gap-1 px-3 py-1.5 rounded border border-secondary font-label text-label-md"><span class="material-symbols-outlined" aria-hidden="true">download</span>PNG</button></div>' +
+          (s.kind === "cover" ? '<input data-f="kicker" value="' + esc(s.kicker) + '" placeholder="머리말 (짧게)" class="rounded border-outline-variant text-body-sm">' : '') +
+          '<textarea data-f="title" rows="2" class="rounded border-outline-variant font-label text-label-lg">' + esc(s.title) + '</textarea>' +
+          '<textarea data-f="body" rows="3" class="rounded border-outline-variant text-body-sm">' + esc(s.body) + '</textarea>' +
+          (s.kind === "content" ? '<textarea data-f="bullets" rows="3" placeholder="항목 (한 줄에 하나)" class="rounded border-outline-variant text-body-sm">' + esc((s.bullets || []).join("\n")) + '</textarea>' : '') +
+        '</div>';
+      }).join("");
+      drawAll();
+    }
+    function drawAll() {
+      var n = data.slides.length;
+      $("slides").querySelectorAll("[data-i]").forEach(function (box) { var i = +box.dataset.i; draw(box.querySelector("canvas"), data.slides[i], i, n); });
+    }
+    $("slides").addEventListener("input", function (e) {
+      var box = e.target.closest("[data-i]"), f = e.target.dataset.f; if (!box || !f) return;
+      var i = +box.dataset.i, s = data.slides[i];
+      s[f] = f === "bullets" ? e.target.value.split("\n") : e.target.value;
+      draw(box.querySelector("canvas"), s, i, data.slides.length);
+    });
+    function slug() { return ($("topic").value.trim() || "cardnews").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 30); }
+    function save(cv, i) {
+      return new Promise(function (ok) {
+        cv.toBlob(function (b) {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(b);
+          a.download = slug() + "_" + String(i + 1).padStart(2, "0") + ".png"; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); ok(); }, 400);
+        }, "image/png");
+      });
+    }
+    $("slides").addEventListener("click", function (e) {
+      var b = e.target.closest(".dl"); if (!b) return;
+      var box = b.closest("[data-i]"); save(box.querySelector("canvas"), +box.dataset.i);
+    });
+    function note(t) { $("msg").textContent = t; $("msg").classList.remove("hidden"); setTimeout(function () { $("msg").classList.add("hidden"); }, 5000); }
+    $("dlAll").onclick = async function () {
+      var cs = $("slides").querySelectorAll("canvas");
+      for (var i = 0; i < cs.length; i++) await save(cs[i], i);
+      note(cs.length + "장을 내려받았습니다. 브라우저가 '여러 파일 다운로드'를 물으면 허용을 눌러 주세요.");
+    };
+    $("copyCap").onclick = async function () {
+      try { await navigator.clipboard.writeText($("caption").value); } catch (e) { $("caption").select(); document.execCommand("copy"); }
+      note("게시글 문구를 복사했습니다.");
+    };
+
+    var SCHEMA = {
+      type: "object", additionalProperties: false, required: ["slides", "caption", "hashtags"],
+      properties: {
+        slides: { type: "array", items: { type: "object", additionalProperties: false, required: ["kind", "kicker", "title", "body", "bullets"],
+          properties: {
+            kind: { type: "string", enum: ["cover", "content", "cta"] },
+            kicker: { type: "string", description: "표지 머리말 8~14자. 표지가 아니면 빈 문자열" },
+            title: { type: "string", description: "표지 24자 이내, 본문 18자 이내. 줄바꿈(\\n) 가능" },
+            body: { type: "string", description: "60~110자" },
+            bullets: { type: "array", items: { type: "string" }, description: "본문 장에서만 0~3개, 각 22자 이내" }
+          } } },
+        caption: { type: "string", description: "인스타그램 게시글 본문 300~500자, 줄바꿈 포함, 마지막에 상담 안내" },
+        hashtags: { type: "array", items: { type: "string" }, description: "# 없이 15~20개" }
+      }
+    };
+
+    async function generate() {
+      var topic = $("topic").value.trim();
+      if (!topic) { $("topic").focus(); return; }
+      var n = +$("count").value;
+      $("err").classList.add("hidden");
+      NM.setBusy($("go"), true);
+      try {
+        var prompt = [
+          "인스타그램 카드뉴스를 만들어 주세요.",
+          "주제: " + topic,
+          "총 " + n + "장: 1장은 kind=cover(표지), 마지막 장은 kind=cta(상담 안내, 연락처는 이미지에 자동으로 들어가니 문장에 넣지 말 것), 나머지는 kind=content.",
+          "한 장에 한 가지 메시지만. 휴대폰에서 읽히도록 짧고 굵게. 이모지는 쓰지 않습니다.",
+          $("facts").value.trim() ? "대표가 준 참고 자료 (이 자료의 숫자만 사용):\n" + $("facts").value.trim() : "참고 자료 없음: 구체 시세·수치는 쓰지 말고, 꼭 필요하면 '[확인 필요]'로 표시"
+        ].join("\n");
+        var r = await NM.callClaude({ system: "당신은 아산·평택 아파트 전문 공인중개사의 인스타그램 카드뉴스를 기획하는 에디터입니다.\n" + NM.COMPANY + "\n\n" + NM.RULES, prompt: prompt, schema: SCHEMA, effort: "medium" });
+        show(r);
+      } catch (e) {
+        $("err").textContent = e.message; $("err").classList.remove("hidden");
+        if (!NM.getKey()) $("keyBox").setAttribute("open", "");
+      } finally { NM.setBusy($("go"), false); }
+    }
+    async function show(r) {
+      data = r;
+      $("caption").value = r.caption + "\n\n" + r.hashtags.map(function (x) { return "#" + x.replace(/^#/, "").replace(/\s+/g, ""); }).join(" ");
+      $("empty").classList.add("hidden"); $("result").classList.remove("hidden");
+      try { await Promise.all([document.fonts.load('900 60px "Noto Sans KR"'), document.fonts.load('700 30px "Noto Sans KR"'), document.fonts.load('500 30px "Noto Sans KR"')]); } catch (e) {}
+      buildEditors();
+      $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    $("form").addEventListener("submit", function (e) { e.preventDefault(); generate(); });
+    $("regen").addEventListener("click", generate);
+    $("sample").addEventListener("click", function () {
+      if (!$("topic").value.trim()) $("topic").value = "전세 계약 전 꼭 확인할 5가지";
+      show({
+        slides: [
+          { kind: "cover", kicker: "전세 계약 체크리스트", title: "전세 계약 전\n꼭 확인할 5가지", body: "보증금을 지키는 확인 순서, 계약서에 도장 찍기 전에 한 번만 점검하세요.", bullets: [] },
+          { kind: "content", kicker: "", title: "등기부부터 봅니다", body: "소유자가 계약하는 사람과 같은지, 근저당·압류가 있는지 확인합니다.", bullets: ["소유자 일치 여부", "선순위 근저당 금액"] },
+          { kind: "content", kicker: "", title: "전세가율을 계산합니다", body: "매매가 대비 전세보증금 비율입니다. 선순위 채권과 합쳐 높을수록 위험합니다.", bullets: [] },
+          { kind: "content", kicker: "", title: "세금 체납을 확인합니다", body: "집주인 동의를 받아 국세·지방세 체납 여부를 열람할 수 있습니다.", bullets: [] },
+          { kind: "cta", kicker: "", title: "계약 전에\n함께 확인해 드립니다", body: "내집멘토부동산은 권리관계를 먼저 설명드린 뒤 계약을 진행합니다.", bullets: [] }
+        ],
+        caption: "전세 계약 전, 이 순서만 기억하세요.\n(디자인 미리보기용 예시 문구입니다)",
+        hashtags: ["전세계약", "아산전세", "둔포아파트", "내집멘토부동산"]
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
