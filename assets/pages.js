@@ -12,6 +12,14 @@
 window.PAGES = {
   bunyang: [
     {
+      link: "braincity-miraedo/",
+      photo: "braincity-miraedo/img/hero.jpg",
+      badge: "평택 브레인시티 · 2028년 7월 입주 예정",
+      title: "브레인시티 앤네이처 미래도",
+      price: "34평 4억원대",
+      desc: "1,413세대 새 아파트. 발코니 확장·에어컨 3대 무상. 모델하우스 방문예약을 도와드려요."
+    },
+    {
       link: "gongdo-central/",
       photo: "gongdo-central/img/hero.jpg",
       badge: "안성 공도 · 즉시 입주",
