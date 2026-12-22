@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내집멘토부동산 최다연 · 상담, 분양정보, 무료자료</title>
+<meta name="description" content="경기 남부 아파트 상담, 분양정보, 무료자료를 한곳에서 보세요.">
+<meta property="og:title" content="내집멘토부동산 대표공인중개사 최다연">
+<meta property="og:description" content="경기 남부 아파트 상담 · 분양정보 · 무료자료">
+<meta property="og:image" content="https://cyj9403cgd-hue.github.io/naejipmentor/assets/images/ceo-profile-seated.jpg">
+<meta property="og:url" content="https://cyj9403cgd-hue.github.io/naejipmentor/link/">
+<link rel="icon" href="../assets/images/ceo-avatar.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 색은 홈페이지와 같습니다 (assets/tw-config.js) */
+  :root{--yellow:#F5C518;--ink:#141414;--sub:#4C463A;--line:#DCDCD6;--soft:#F4F4F2}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:var(--soft);line-height:1.5;word-break:keep-all;-webkit-text-size-adjust:100%}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+  .top{background:var(--yellow);padding:28px 20px 24px;display:flex;align-items:center;gap:16px}
+  .top img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none}
+  .top h1{font-size:22px;line-height:1.35;letter-spacing:-.3px}
+  .top p{font-size:15px;margin-top:4px}
+  main{padding:20px 20px 32px}
+  .ask{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;font-weight:700;font-size:17px;border:2px solid var(--ink)}
+  .btn.call{background:var(--ink);color:#fff}
+  .btn:active,.row:active{transform:scale(.98)}
+  h2{font-size:18px;margin:32px 0 12px}
+  .home{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .home+.home{margin-top:12px}
+  .home img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .home div{padding:16px}
+  .home small{font-size:14px;color:var(--sub)}
+  .home b{display:block;font-size:17px;margin-top:2px}
+  .home strong{display:block;font-size:24px;letter-spacing:-.4px;margin-top:4px}
+  .home em{display:block;font-style:normal;font-weight:700;font-size:16px;background:var(--yellow);border-radius:8px;text-align:center;padding:12px;margin-top:14px}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .row b{display:block;font-size:16px}
+  .row span{font-size:14px;color:var(--sub)}
+  .row svg{flex:none}
+  footer{padding:24px 20px 36px;background:var(--soft);font-size:13px;color:var(--sub);line-height:1.7}
+  @media (prefers-reduced-motion:reduce){.btn:active,.row:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="../assets/images/ceo-avatar.jpg" alt="대표공인중개사 최다연" width="88" height="88">
+    <div>
+      <h1>내집멘토부동산<br>최다연</h1>
+      <p>대표공인중개사 · 경기 남부 아파트</p>
+    </div>
+  </header>
+  <main>
+    <div class="ask">
+      <a class="btn call" href="tel:01029778542">전화 상담</a>
+      <a class="btn" href="sms:01029778542">문자 상담</a>
+    </div>
+
+    <section id="bunyang">
+      <h2>지금 볼 수 있는 분양 단지</h2>
+      <div id="bunyangList"></div>
+    </section>
+
+    <section>
+      <h2>무료자료</h2>
+      <div class="rows" id="freeList">
+        <a class="row" href="../assets/reports/dunpo-egthe1-briefing.pdf" target="_blank" rel="noopener"><div><b>둔포 이지더원 1~9단지 브리핑</b><span>입지·학군·시세 비교 23쪽 PDF</span></div></a>
+        <a class="row" href="https://cyj9403cgd-hue.github.io/dunpo-realestate/" target="_blank" rel="noopener"><div><b>아산 둔포 아파트 대시보드</b><span>실거래가와 시세 흐름</span></div></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>더 알아보기</h2>
+      <div class="rows">
+        <a class="row" href="https://www.youtube.com/@%EB%82%B4%EC%A7%91%EB%A7%88%EB%A0%A8%EB%A9%98%ED%86%A0" target="_blank" rel="noopener"><div><b>유튜브</b><span>아파트 분석, 대출 규제 해설</span></div></a>
+        <a class="row" href="https://blog.naver.com/richfamily8542" target="_blank" rel="noopener"><div><b>네이버 블로그</b><span>단지별 시세와 입지 글</span></div></a>
+        <a class="row" href="https://map.naver.com/p/entry/place/3975718144" target="_blank" rel="noopener"><div><b>사무소 오시는 길</b><span>아산시 둔포면, 네이버 지도</span></div></a>
+        <a class="row" href="../"><div><b>홈페이지</b><span>매물과 사무소 소개 전체 보기</span></div></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    내집멘토부동산 · 대표공인중개사 최다연<br>
+    등록번호 44200-2026-00072<br>
+    충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층<br>
+    010-2977-8542
+  </footer>
+</div>
+<script src="../assets/pages.js"></script>
+<script>
+  // 분양 단지·무료자료는 홈페이지와 같은 목록(assets/pages.js)을 씁니다. 그 파일만 고치면 여기도 바뀝니다.
+  (function () {
+    var P = window.PAGES || {};
+    var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+    var src = new URLSearchParams(location.search).get('utm_source') || 'instagram_profile';
+    var path = function (u) { return /^https?:/.test(u) ? u : '../' + u; };
+    // 상담 신청이 어디서 왔는지 시트에 남도록 유입경로를 붙입니다
+    var page = function (u) { return /^https?:|\.pdf$/.test(u) ? path(u) : path(u) + (u.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + encodeURIComponent(src); };
+    var bun = P.bunyang || [];
+    if (!bun.length) document.getElementById('bunyang').hidden = true;
+    document.getElementById('bunyangList').innerHTML = bun.map(function (it) {
+      return '<a class="home" href="' + esc(page(it.link)) + '">' +
+        (it.photo ? '<img src="' + esc(path(it.photo)) + '" alt="">' : '') +
+        '<div><small>' + esc(it.badge) + (it.photo ? ' · 사진은 연출 이미지' : '') + '</small><b>' + esc(it.title) + '</b>' +
+        (it.price ? '<strong>' + esc(it.price) + '</strong>' : '') + '<em>가격·조건 보기</em></div></a>';
+    }).join('');
+    document.getElementById('freeList').insertAdjacentHTML('afterbegin', (P.free || []).map(function (it) {
+      return '<a class="row" href="' + esc(page(it.link)) + '"><div><b>' + esc(it.title) + '</b><span>' + esc(it.desc) + '</span></div></a>';
+    }).join(''));
+    document.querySelectorAll('.row').forEach(function (r) {
+      r.insertAdjacentHTML('beforeend', '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>');
+    });
+  })();
+</script>
+</body>
+</html>
