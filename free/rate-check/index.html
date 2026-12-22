@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>주담대 이자 계산기 + 금리 인상 대비 체크리스트 | 내집멘토부동산</title>
+<meta name="description" content="금리가 바뀌면 내 월 상환액이 얼마나 오르는지 바로 계산하고, 재산정일·갈아타기·소득 기준까지 체크리스트로 점검하세요." />
+<meta property="og:title" content="내 주담대 이자, 얼마나 오를까? 계산기 + 체크리스트" />
+<meta property="og:description" content="잔액·남은 기간·금리만 넣으면 월 상환액 변화가 바로 나와요." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0F3D2E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{--green:#0F3D2E;--mint:#E6F2EC;--paper:#F7F5EF;--orange:#FF6A2B;--orange-soft:#FFF0E8;--ink:#14201B;--sub:#5B6660;--line:#E3E1D8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#E9E7E0;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .top{position:sticky;top:0;z-index:30;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(247,245,239,.96);border-bottom:1px solid var(--line)}
+  .top .brand{font-weight:900;font-size:15px;color:var(--green)}
+  .top .brand small{font-weight:600;color:var(--sub);font-size:12px;margin-left:6px}
+  .top .tel{font-size:13px;font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:5px 12px}
+  .hero{margin:14px;border-radius:24px;background:var(--green);color:#fff;padding:32px 22px 28px}
+  .hero .k{font-size:13px;font-weight:800;color:#FFB48F}
+  .hero h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.03em;margin:8px 0 12px}
+  .hero p{font-size:15px;color:rgba(255,255,255,.82)}
+  .blk{margin:14px;background:#fff;border-radius:24px;padding:28px 20px;border:1px solid var(--line)}
+  .no{font-size:13px;font-weight:800;color:var(--orange)}
+  h2{font-size:24px;font-weight:900;line-height:1.3;margin:6px 0 16px;letter-spacing:-.03em}
+  .fine{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+  .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g label{font-size:14px;font-weight:800;display:block}
+  .in{display:flex;align-items:center;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding-right:12px}
+  .in:focus-within{border-color:var(--green);background:#fff}
+  .in input{flex:1;min-width:0;height:50px;border:0;background:none;padding:0 6px 0 12px;font:inherit;font-size:17px;font-weight:700;outline:none}
+  .in span{font-size:14px;color:var(--sub);font-weight:700}
+  .res{margin-top:18px;background:var(--orange-soft);border-radius:18px;padding:18px;text-align:center}
+  .res .t{font-size:14px;font-weight:700;color:#8A3B17}
+  .res .d{font-size:32px;font-weight:900;color:var(--orange);line-height:1.25}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ba div{background:var(--paper);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  .ba b{display:block;font-size:19px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:13px;color:var(--sub)}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  td b{color:var(--green)}
+  .ck{list-style:none;display:grid;gap:4px}
+  .ck label{display:flex;gap:12px;padding:10px 0;cursor:pointer}
+  .ck input{flex:none;width:24px;height:24px;accent-color:var(--green)}
+  .ck b{display:block;font-size:16px}
+  .ck span span{font-size:13.5px;color:var(--sub)}
+  .ck input:checked + span{opacity:.5}
+  .cnt{font-size:14px;font-weight:800;color:var(--green);background:var(--mint);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .help a.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--paper);margin-top:10px}
+  .help b{display:block;font-size:16px}
+  .help span{font-size:13.5px;color:var(--sub)}
+  .help .c{flex:none;color:var(--orange);font-weight:900;font-size:15px}
+  .cta{margin:14px;border-radius:24px;padding:28px 20px;background:var(--green);color:#fff}
+  .cta p{font-size:14.5px;color:rgba(255,255,255,.82);margin-bottom:18px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns a{height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:#fff;color:var(--green)}
+  .btns a.o{background:var(--orange);color:#fff}
+  footer{padding:20px 24px 36px;font-size:12px;color:var(--sub);line-height:1.75}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top">
+  <a class="brand" href="../../">내집멘토부동산<small>무료자료</small></a>
+  <a class="tel" href="tel:01029778542">전화</a>
+</div>
+
+<div class="hero">
+  <div class="k">2026년 12월 22일 기준</div>
+  <h1>내 주담대 이자,<br/>얼마나 오를까?</h1>
+  <p>숫자 네 개만 넣으면 월 상환액 변화가 바로 나와요. 아래 체크리스트로 준비할 것까지 점검하세요.</p>
+</div>
+
+<section class="blk">
+  <div class="no">이자 계산기</div>
+  <h2>금리가 바뀌면 매달 이만큼</h2>
+  <div class="g">
+    <label>대출 잔액<div class="in"><input id="bal" type="number" inputmode="numeric" min="0" step="100" value="44500" /><span>만원</span></div></label>
+    <label>남은 기간<div class="in"><input id="yr" type="number" inputmode="numeric" min="1" max="50" value="25" /><span>년</span></div></label>
+    <label>지금 금리<div class="in"><input id="r1" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3.0" /><span>%</span></div></label>
+    <label>바뀔 금리<div class="in"><input id="r2" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="5.5" /><span>%</span></div></label>
+  </div>
+  <div class="res" aria-live="polite"><div class="t" id="t">매달</div><div class="d num" id="d"></div><div class="t num" id="y"></div></div>
+  <div class="ba"><div>지금 월 상환액<b class="num" id="p1"></b></div><div>바뀐 월 상환액<b class="num" id="p2"></b></div></div>
+  <p class="fine">처음 숫자는 예시예요(5억을 30년으로 빌려 5년 갚은 경우와 비슷). 원리금균등상환 기준 어림값이라 은행 안내 금액과 다를 수 있어요. 입력한 숫자는 어디에도 저장하거나 보내지 않아요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">한눈에 보기</div>
+  <h2>잔액 1억당 월 상환액</h2>
+  <table><thead><tr><th>금리</th><th class="r">20년 남음</th><th class="r">25년 남음</th><th class="r">30년 남음</th></tr></thead><tbody id="tb" class="num"></tbody></table>
+  <p class="fine">내 잔액이 3억이면 표의 금액에 3을 곱하면 돼요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">체크리스트</div>
+  <h2>금리 인상 대비 8가지</h2>
+  <div class="cnt num" id="cnt"></div>
+  <ul class="ck" id="ck">
+    <li><label><input type="checkbox" /><span><b>금리 종류 확인</b><span>변동형, 혼합형(5년 고정 후 변동), 주기형(5년마다 다시 고정) 중 무엇인지 약정서나 은행 앱에서 봅니다.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>다음 금리 재산정일</b><span>이자가 바뀌는 날은 기준금리 발표일이 아니라 계약서의 재산정일이에요. 달력에 적어두세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>바뀔 월 상환액 계산</b><span>위 계산기에 은행이 안내한 새 금리를 넣어봅니다. 1%p 더 오른 경우도 같이 보세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>중도상환수수료</b><span>남아 있는지, 있다면 얼마인지 은행에 물어봅니다.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>고정·변동 둘 다 견적</b><span>지금은 변동이 더 높은 은행이 많아요. 최소 2~3곳에서 같은 날 받아 비교하세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>갈아탈 때 한도</b><span>새 대출은 지금 규제로 다시 심사해요. 한도가 기존 잔액보다 적게 나올 수 있어요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>금리인하요구권</b><span>취업·승진·소득 증가·신용점수 상승이 있었다면 신청해 보세요. 은행은 10영업일 안에 답해야 해요. 정책대출 등은 제외될 수 있어요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>비상금 3~6개월분</b><span>바뀐 월 상환액 기준으로 따로 떼어둡니다.</span></span></label></li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="no">지금 상황</div>
+  <h2>숫자로 보는 2026년 12월</h2>
+  <table><tbody>
+    <tr><td>한국은행 기준금리</td><td class="r"><b>연 3.25%</b></td></tr>
+    <tr><td>은행 주담대 평균 (10월)</td><td class="r"><b>연 4.98%</b></td></tr>
+    <tr><td>신규 코픽스 (11월)</td><td class="r"><b>연 3.74%</b></td></tr>
+    <tr><td>5대 은행 변동형</td><td class="r"><b>4.47~6.51%</b></td></tr>
+    <tr><td>5대 은행 고정형</td><td class="r"><b>4.27~6.24%</b></td></tr>
+  </tbody></table>
+  <p class="fine">5대 은행 금리는 12월 15일 언론 집계 기준이며 매일 바뀌어요. 출처: 한국은행·은행연합회 발표를 인용한 언론 보도.</p>
+</section>
+
+<section class="blk">
+  <div class="no">내년에 대출받을 분</div>
+  <h2>연봉이 올랐다면<br/>한도 계산이 달라져요</h2>
+  <table><thead><tr><th>전년보다 소득이</th><th>대출 심사에 쓰는 소득</th></tr></thead><tbody>
+    <tr><td>20% 이하로 증가</td><td>최근 1년 소득</td></tr>
+    <tr><td>20% 넘게 증가</td><td><b>최근 2년 평균</b></td></tr>
+    <tr><td>30% 넘게 증가</td><td><b>최근 3년 평균</b></td></tr>
+    <tr><td>감소</td><td>최근 1년 소득</td></tr>
+  </tbody></table>
+  <p class="fine">근로소득자 기준, 2027년 1월 시행 예정으로 보도된 내용이에요. 이직 등 세부 적용은 달라질 수 있으니 은행에 꼭 확인하세요.</p>
+</section>
+
+<section class="blk help">
+  <div class="no">갚기 벅차다면</div>
+  <h2>연체되기 전에<br/>먼저 연락하세요</h2>
+  <a class="row" href="tel:16005500"><p><b>신용회복위원회</b><span>연체 전이거나 30일 이하라도 채무조정 상담이 가능해요</span></p><span class="c num">1600-5500</span></a>
+  <p class="fine">이용 중인 은행에도 원금상환 유예 같은 자체 제도가 있는지 물어보세요. 유예 기간에도 이자는 내야 하고, 총이자는 늘 수 있어요. 지원 여부와 조건은 기관 심사로 정해집니다.</p>
+</section>
+
+<section class="cta">
+  <h2>집을 살지, 팔지, 버틸지<br/>고민된다면</h2>
+  <p>평택·아산·천안·안성 등 경기남부·충남 아파트는 내집멘토부동산이 함께 살펴드려요.</p>
+  <div class="btns"><a class="o" href="tel:01029778542">전화 상담</a><a href="sms:01029778542">문자 상담</a></div>
+</section>
+
+<footer>
+  <b>내집멘토부동산</b> · 대표공인중개사 최다연<br/>
+  중개사무소 등록번호 44200-2026-00072<br/>
+  충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층 · <a href="tel:01029778542">010-2977-8542</a><br/><br/>
+  ※ 2026년 12월 22일 확인 기준의 일반 정보이며 대출 상품 권유나 금융 자문이 아닙니다.<br/>
+  ※ 대출 한도·금리는 개인·지역·시점에 따라 다르며, 실행 전 은행 상담이 필요합니다.
+</footer>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // 원리금균등 월 상환액
+  const pay = (p, rate, years) => { const n = years * 12, r = rate / 1200; return r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n; };
+  const man = v => { const n = Math.round(v); return n >= 10000 ? `${Math.floor(n / 10000)}억 ${(n % 10000).toLocaleString()}만원` : `${n.toLocaleString()}만원`; };
+  const calc = () => {
+    const [b, y, r1, r2] = ['bal', 'yr', 'r1', 'r2'].map(i => $(i).value === '' ? NaN : Number($(i).value));
+    if (!(b > 0 && y > 0 && y <= 50 && r1 >= 0 && r2 >= 0 && r1 <= 20 && r2 <= 20)) {
+      $('t').textContent = '숫자를 확인해 주세요'; $('d').textContent = '-'; $('y').textContent = ''; $('p1').textContent = $('p2').textContent = '-'; return;
+    }
+    const a = pay(b, r1, y), c = pay(b, r2, y), d = c - a;
+    $('t').textContent = '매달'; $('d').textContent = `${man(Math.abs(d))} ${d >= 0 ? '더 내요' : '덜 내요'}`;
+    $('y').textContent = `1년이면 약 ${man(Math.abs(d) * 12)}`; $('p1').textContent = man(a); $('p2').textContent = man(c);
+  };
+  ['bal', 'yr', 'r1', 'r2'].forEach(i => $(i).addEventListener('input', calc)); calc();
+  $('tb').innerHTML = [3, 4, 5, 6, 7].map(r => `<tr><td><b>${r}%</b></td>${[20, 25, 30].map(y => `<td class="r">${pay(10000, r, y).toFixed(1)}만</td>`).join('')}</tr>`).join('');
+  const boxes = [...document.querySelectorAll('#ck input')], KEY = 'rate-check';
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  boxes.forEach((x, i) => x.checked = !!saved[i]);
+  const count = () => { $('cnt').textContent = `${boxes.length}개 중 ${boxes.filter(x => x.checked).length}개 확인`; };
+  boxes.forEach(x => x.addEventListener('change', () => { count(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); count();
+})();
+</script>
+</body>
+</html>
