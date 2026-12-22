@@ -21,6 +21,13 @@ window.PAGES = {
     }
   ],
   free: [
+    {
+      link: "free/rate-check/",
+      photo: "",
+      badge: "무료자료 · 계산기",
+      title: "주담대 이자 계산기 + 금리 인상 대비 체크리스트",
+      desc: "금리가 바뀌면 월 상환액이 얼마나 달라지는지 바로 계산하고, 준비할 8가지를 점검하세요."
+    },
     // 예) { link: "free/loan-guide/", photo: "", badge: "무료자료", title: "제목", desc: "설명" },
   ]
 };
