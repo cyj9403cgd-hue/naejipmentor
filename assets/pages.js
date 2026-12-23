@@ -30,6 +30,13 @@ window.PAGES = {
   ],
   free: [
     {
+      link: "free/dsr-check/",
+      photo: "",
+      badge: "무료자료 · 계산기",
+      title: "내 대출, 괜찮을까? 쉬운 대출 계산기",
+      desc: "집값, 빌릴 돈, 버는 돈만 넣으면 내년부터 은행이 더 깐깐하게 보는 대출인지 바로 알려드려요."
+    },
+    {
       link: "free/rate-check/",
       photo: "",
       badge: "무료자료 · 계산기",
