@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>내 대출, 고위험 주담대일까? DSR·LTV 자가진단 | 내집멘토부동산</title>
+<meta name="description" content="집값·대출·소득만 넣으면 DSR과 LTV를 계산하고, 2027년 1분기부터 적용될 고위험 주담대 기준에 해당하는지 알려드려요." />
+<meta property="og:title" content="내 대출, 고위험 주담대일까? DSR·LTV 자가진단" />
+<meta property="og:description" content="4억·35%·60% 기준에 걸리는지 바로 확인하고, 은행에 물어볼 질문까지 챙기세요." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0F3D2E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{--green:#0F3D2E;--mint:#E6F2EC;--paper:#F7F5EF;--orange:#FF6A2B;--orange-soft:#FFF0E8;--ink:#14201B;--sub:#5B6660;--line:#E3E1D8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#E9E7E0;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .top{position:sticky;top:0;z-index:30;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(247,245,239,.96);border-bottom:1px solid var(--line)}
+  .top .brand{font-weight:900;font-size:15px;color:var(--green)}
+  .top .brand small{font-weight:600;color:var(--sub);font-size:12px;margin-left:6px}
+  .top .tel{font-size:13px;font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:5px 12px}
+  .hero{margin:14px;border-radius:24px;background:var(--green);color:#fff;padding:32px 22px 28px}
+  .hero .k{font-size:13px;font-weight:800;color:#FFB48F}
+  .hero h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.03em;margin:8px 0 12px}
+  .hero p{font-size:15px;color:rgba(255,255,255,.82)}
+  .blk{margin:14px;background:#fff;border-radius:24px;padding:28px 20px;border:1px solid var(--line)}
+  .no{font-size:13px;font-weight:800;color:var(--orange)}
+  h2{font-size:24px;font-weight:900;line-height:1.3;margin:6px 0 16px;letter-spacing:-.03em}
+  .fine{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+  .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .g label{font-size:14px;font-weight:800;display:block}
+  .in{display:flex;align-items:center;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding-right:12px}
+  .in:focus-within{border-color:var(--green);background:#fff}
+  .in input{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 6px 0 12px;font:inherit;font-size:17px;font-weight:700;outline:none}
+  .in span{font-size:14px;color:var(--sub);font-weight:700}
+  .res{margin-top:18px;background:var(--orange-soft);border-radius:18px;padding:18px;text-align:center}
+  .res .t{font-size:14px;font-weight:700;color:#8A3B17}
+  .res .d{font-size:32px;font-weight:900;color:var(--orange);line-height:1.25}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ba div{background:var(--paper);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  .ba b{display:block;font-size:19px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:13px;color:var(--sub)}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  td b{color:var(--green)}
+  .ck{list-style:none;display:grid;gap:4px}
+  .ck label{display:flex;gap:12px;padding:10px 0;cursor:pointer}
+  .ck input{flex:none;width:24px;height:24px;accent-color:var(--green)}
+  .ck b{display:block;font-size:16px}
+  .ck span span{font-size:13.5px;color:var(--sub)}
+  .ck input:checked + span{opacity:.5}
+  .cnt{font-size:14px;font-weight:800;color:var(--green);background:var(--mint);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .help a.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--paper);margin-top:10px}
+  .help b{display:block;font-size:16px}
+  .help span{font-size:13.5px;color:var(--sub)}
+  .help .c{flex:none;color:var(--orange);font-weight:900;font-size:15px}
+  .cta{margin:14px;border-radius:24px;padding:28px 20px;background:var(--green);color:#fff}
+  .cta p{font-size:14.5px;color:rgba(255,255,255,.82);margin-bottom:18px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns a{height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:#fff;color:var(--green)}
+  .btns a.o{background:var(--orange);color:#fff}
+  footer{padding:20px 24px 36px;font-size:12px;color:var(--sub);line-height:1.75}
+  footer b{color:var(--ink)}
+  .in select{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 0 0 10px;font:inherit;font-size:15px;font-weight:700;outline:none;color:inherit}
+  .w{grid-column:1/-1}
+  .ver{margin-top:14px;border-radius:14px;padding:14px;font-size:14.5px;font-weight:600;background:var(--mint);color:var(--green)}
+  .ver.hot{background:var(--orange-soft);color:#8A3B17}
+  .ver b{display:block;font-size:17px}
+  .ver + .ver{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top">
+  <a class="brand" href="../../">내집멘토부동산<small>무료자료</small></a>
+  <a class="tel" href="tel:01029778542">전화</a>
+</div>
+
+<div class="hero">
+  <div class="k">2026년 12월 23일 기준</div>
+  <h1>내 대출,<br/>고위험 주담대일까?</h1>
+  <p>집값·대출·소득을 넣으면 2027년 1분기부터 은행이 따로 보는 기준에 해당하는지 바로 나와요.</p>
+</div>
+
+<section class="blk">
+  <div class="no">자가진단 계산기</div>
+  <h2>내 DSR과 LTV는?</h2>
+  <div class="g">
+    <label>집값 (평가액)<div class="in"><input id="home" type="number" inputmode="decimal" min="0" step="100" value="80000" /><span>만원</span></div></label>
+    <label>받을 주담대<div class="in"><input id="loan" type="number" inputmode="decimal" min="0" step="100" value="42000" /><span>만원</span></div></label>
+    <label>대출 기간<div class="in"><input id="yr" type="number" inputmode="decimal" min="0" step="1" value="30" /><span>년</span></div></label>
+    <label>실제 금리<div class="in"><input id="rate" type="number" inputmode="decimal" min="0" step="0.1" value="4.8" /><span>%</span></div></label>
+    <label class="w">심사할 때 더하는 금리<div class="in"><select id="st"><option value="3">수도권 변동형 (+3.0%p)</option><option value="1.2" selected>수도권 5년 주기형 (+1.2%p)</option><option value="0">직접 확인 전 (+0)</option></select></div></label>
+    <label>올해 연소득<div class="in"><input id="inc" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
+    <label>작년 연소득<div class="in"><input id="inc1" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
+    <label>재작년 연소득<div class="in"><input id="inc2" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
+    <label>다른 빚 월 상환액<div class="in"><input id="etc" type="number" inputmode="decimal" min="0" step="10" value="50" /><span>만원</span></div></label>
+    <label class="w">이미 가진 집 (이번 집 빼고)<div class="in"><select id="own"><option value="0">없음</option><option value="1">1채</option><option value="2">2채 이상</option></select></div></label>
+  </div>
+  <div class="res" aria-live="polite"><div class="t">내 DSR</div><div class="d num" id="dsr"></div><div class="t num" id="ltv"></div></div>
+  <div class="ba"><div>심사 기준 1년 원리금<b class="num" id="pay"></b></div><div>심사에 쓰는 소득<b class="num" id="use"></b></div></div>
+  <div id="ver" style="margin-top:14px"></div>
+  <p class="fine">처음 숫자는 예시예요. 원리금균등상환 기준 어림값이고, 은행은 신용대출·마이너스통장을 다른 방식으로 계산해 DSR이 더 높게 나올 수 있어요. 지방은 더하는 금리가 달라 은행에 확인해 주세요. 실제 대출 가능 금액은 지역별 한도와 심사로 정해집니다. 입력한 숫자는 어디에도 저장하거나 보내지 않아요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">기준표</div>
+  <h2>은행이 따로 보는<br/>대출 5가지</h2>
+  <table><thead><tr><th>이런 대출이면</th><th class="r">위험가중치</th></tr></thead><tbody>
+    <tr><td>대출 4억 초과이면서 DSR 35% 초과</td><td class="r"><b>3배</b></td></tr>
+    <tr><td>15억 이하 집, LTV 60% 초과</td><td class="r"><b>2배</b></td></tr>
+    <tr><td>15억 초과 집, LTV 40% 초과</td><td class="r"><b>3배</b></td></tr>
+    <tr><td>25억 초과 집, LTV 40% 초과</td><td class="r"><b>4배</b></td></tr>
+    <tr><td>3주택 이상 보유자의 새 주담대</td><td class="r"><b>2.5배</b></td></tr>
+  </tbody></table>
+  <p class="fine">위험가중치는 은행이 대출의 위험을 계산할 때 쓰는 숫자예요. 내 이자나 한도가 그만큼 바뀐다는 뜻이 아니고, 은행 부담이 커져 우대금리나 심사가 달라질 수 있다는 의미입니다. 2027년 1분기부터 적용 예정이며 자체 위험 모형을 쓰는 주요 은행이 대상이에요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">집값별 경계선</div>
+  <h2>LTV 60%가 되는 대출액</h2>
+  <table><thead><tr><th>집값 (평가액)</th><th class="r">LTV 60%</th><th class="r">LTV 70%</th></tr></thead><tbody id="tb" class="num"></tbody></table>
+  <p class="fine">15억 이하 집은 대출이 LTV 60% 금액을 넘으면 2배 기준에 해당해요. 정확히 60%면 해당하지 않아요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">소득이 바뀌었다면</div>
+  <h2>심사에 쓰는 소득</h2>
+  <table><thead><tr><th>전년보다 소득이</th><th>대출 심사에 쓰는 소득</th></tr></thead><tbody>
+    <tr><td>20% 이하로 증가</td><td>최근 1년 소득</td></tr>
+    <tr><td>20% 넘게 증가</td><td><b>최근 2년 평균</b></td></tr>
+    <tr><td>30% 넘게 증가</td><td><b>최근 3년 평균</b></td></tr>
+    <tr><td>감소</td><td>최근 1년 소득</td></tr>
+  </tbody></table>
+  <p class="fine">예고안 기준이며 2027년 1월 시행 예정이에요. 의견을 받는 중이라 시행일과 세부 내용은 바뀔 수 있어요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">은행 질문지</div>
+  <h2>상담할 때 물어볼 7가지</h2>
+  <div class="cnt num" id="cnt"></div>
+  <ul class="ck" id="ck">
+    <li><label><input type="checkbox" /><span><b>제 DSR은 몇 %로 나오나요?</b><span>기존 빚을 어떤 방식으로 넣었는지도 같이 물어보세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>담보평가액과 LTV는 얼마인가요?</b><span>계약금액이 아니라 은행 평가액으로 계산될 수 있어요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>4억일 때와 4억을 넘을 때 금리가 다른가요?</b><span>같은 날, 같은 기간으로 두 금액을 나란히 받아보세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>인정되는 제 연소득은 얼마인가요?</b><span>소득이 크게 올랐다면 2~3년 평균이 쓰일 수 있어요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>우대금리 조건은 무엇이고 언제까지 유지되나요?</b><span>카드 실적, 급여이체 같은 조건을 적어두세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>잔금일에 조건이 바뀔 수 있나요?</b><span>상담 결과의 유효기간과 재심사 여부를 확인합니다.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>중도상환수수료는 얼마이고 언제 없어지나요?</b><span>나중에 갈아탈 때 필요한 숫자예요.</span></span></label></li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="no">세 준 집이 있다면</div>
+  <h2>1주택자 전세대출도<br/>1월 1일부터 달라져요</h2>
+  <table><tbody>
+    <tr><td>수도권·규제지역 아파트를 세 주고, 부부 모두 산 적 없음</td><td><b>새 전세대출·만기연장 원칙적 제한</b></td></tr>
+    <tr><td>그 밖의 1주택자</td><td><b>보증비율 수도권·규제지역 70%, 그 외 80%</b></td></tr>
+    <tr><td>무주택자</td><td><b>그대로</b></td></tr>
+  </tbody></table>
+  <p class="fine">부모·자녀에게 세 준 경우 등 예외가 있어요. 내년 초가 만기라면 올해 안에 갱신계약을 쓸 경우 지금 기준을 적용받는지, 어떤 서류가 필요한지 거래 은행에 바로 확인하세요.</p>
+</section>
+
+<section class="cta">
+  <h2>이 집, 내 대출로<br/>살 수 있을까?</h2>
+  <p>평택·아산·천안·안성 등 경기남부·충남 아파트는 내집멘토부동산이 예산부터 함께 살펴드려요.</p>
+  <div class="btns"><a class="o" href="tel:01029778542">전화 상담</a><a href="sms:01029778542">문자 상담</a></div>
+</section>
+
+<footer>
+  <b>내집멘토부동산</b> · 대표공인중개사 최다연<br/>
+  중개사무소 등록번호 44200-2026-00072<br/>
+  충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층 · <a href="tel:01029778542">010-2977-8542</a><br/><br/>
+  ※ 2026년 12월 23일 확인 기준의 일반 정보이며 대출 상품 권유나 금융 자문이 아닙니다.<br/>
+  ※ 대출 한도·금리는 개인·지역·시점에 따라 다르며, 실행 전 은행 상담이 필요합니다.
+</footer>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), v = id => $(id).value === '' ? NaN : Number($(id).value);
+  const man = x => { const n = Math.round(x), e = Math.floor(n / 10000), m = n % 10000; return e ? `${e}억${m ? ' ' + m.toLocaleString() + '만원' : '원'}` : `${n.toLocaleString()}만원`; };
+  // 원리금균등 월 상환액
+  const pay = (p, rate, y) => { const n = y * 12, r = rate / 1200; return r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n; };
+  const calc = () => {
+    const [home, loan, yr, rate, inc, inc1, inc2, etc] = ['home', 'loan', 'yr', 'rate', 'inc', 'inc1', 'inc2', 'etc'].map(v);
+    if (!(home > 0 && loan >= 0 && yr > 0 && yr <= 50 && rate >= 0 && rate <= 20 && inc > 0 && inc1 >= 0 && inc2 >= 0 && etc >= 0)) {
+      $('dsr').textContent = '숫자를 확인해 주세요'; $('ltv').textContent = ''; $('pay').textContent = $('use').textContent = '-'; $('ver').innerHTML = ''; return;
+    }
+    const up = inc1 > 0 ? inc / inc1 - 1 : 0;
+    const use = up > .3 ? (inc2 > 0 ? (inc + inc1 + inc2) / 3 : (inc + inc1) / 2) : up > .2 ? (inc + inc1) / 2 : inc;
+    const year = pay(loan, rate + Number($('st').value), yr) * 12 + etc * 12, dsr = year / use * 100, ltv = loan / home * 100;
+    $('dsr').textContent = dsr.toFixed(1) + '%'; $('ltv').textContent = `LTV ${ltv.toFixed(1)}% · 대출 ${man(loan)}`;
+    $('pay').textContent = man(year); $('use').textContent = man(use);
+    const out = [];
+    if (loan > 40000 && dsr > 35) out.push(['4억 초과 + DSR 35% 초과 → 3배 기준', '대출을 4억 이하로 낮추거나 다른 빚을 먼저 줄이면 벗어날 수 있어요.']);
+    if (home > 250000 && ltv > 40) out.push(['25억 초과 집 + LTV 40% 초과 → 4배 기준', `대출이 ${man(home * .4)} 이하면 해당하지 않아요.`]);
+    else if (home > 150000 && ltv > 40) out.push(['15억 초과 집 + LTV 40% 초과 → 3배 기준', `대출이 ${man(home * .4)} 이하면 해당하지 않아요.`]);
+    else if (home <= 150000 && ltv > 60) out.push(['15억 이하 집 + LTV 60% 초과 → 2배 기준', `대출이 ${man(home * .6)} 이하면 해당하지 않아요.`]);
+    if ($('own').value === '2' && loan > 0) out.push(['3주택 이상 → 2.5배 기준', '새로 받는 주담대에 적용될 예정이에요.']);
+    if (dsr > 40) out.push(['DSR 40% 초과', '은행권 한도 40%를 넘어 이 금액은 받기 어려울 수 있어요.']);
+    $('ver').innerHTML = out.length ? out.map(o => `<div class="ver hot"><b>${o[0]}</b>${o[1]}</div>`).join('') : '<div class="ver"><b>해당하는 기준이 없어요</b>그래도 금리는 은행마다 다르니 두세 곳을 비교하세요.</div>';
+  };
+  document.querySelectorAll('.g input,.g select').forEach(e => e.addEventListener('input', calc)); calc();
+  $('tb').innerHTML = [3, 4, 5, 6, 7, 8, 10].map(h => `<tr><td><b>${h}억</b></td><td class="r">${man(h * 6000)}</td><td class="r">${man(h * 7000)}</td></tr>`).join('');
+  const boxes = [...document.querySelectorAll('#ck input')], KEY = 'dsr-check';
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  boxes.forEach((x, i) => x.checked = !!saved[i]);
+  const count = () => { $('cnt').textContent = `${boxes.length}개 중 ${boxes.filter(x => x.checked).length}개 확인`; };
+  boxes.forEach(x => x.addEventListener('change', () => { count(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); count();
+})();
+</script>
+</body>
+</html>
