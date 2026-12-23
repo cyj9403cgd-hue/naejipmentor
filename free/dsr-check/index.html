@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>내 대출, 고위험 주담대일까? DSR·LTV 자가진단 | 내집멘토부동산</title>
-<meta name="description" content="집값·대출·소득만 넣으면 DSR과 LTV를 계산하고, 2027년 1분기부터 적용될 고위험 주담대 기준에 해당하는지 알려드려요." />
-<meta property="og:title" content="내 대출, 고위험 주담대일까? DSR·LTV 자가진단" />
-<meta property="og:description" content="4억·35%·60% 기준에 걸리는지 바로 확인하고, 은행에 물어볼 질문까지 챙기세요." />
+<title>내 대출, 괜찮을까? 쉬운 대출 계산기 | 내집멘토부동산</title>
+<meta name="description" content="집값, 대출, 버는 돈만 넣으면 내년부터 은행이 깐깐하게 보는 대출인지 바로 알려드려요." />
+<meta property="og:title" content="내 대출, 괜찮을까? 쉬운 대출 계산기" />
+<meta property="og:description" content="숫자만 넣으면 바로 나와요. 은행에 물어볼 질문도 챙기세요." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0F3D2E" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -64,6 +64,12 @@
   .btns a.o{background:var(--orange);color:#fff}
   footer{padding:20px 24px 36px;font-size:12px;color:var(--sub);line-height:1.75}
   footer b{color:var(--ink)}
+  details.more{margin-top:16px}
+  .more summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--green);padding:12px 14px;background:var(--mint);border-radius:12px}
+  .more[open] summary{margin-bottom:16px}
+  .more.big{margin-top:0}
+  .more hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .in input::placeholder{font-size:14px;font-weight:500;color:#9AA39E}
   .in select{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 0 0 10px;font:inherit;font-size:15px;font-weight:700;outline:none;color:inherit}
   .w{grid-column:1/-1}
   .ver{margin-top:14px;border-radius:14px;padding:14px;font-size:14.5px;font-weight:600;background:var(--mint);color:var(--green)}
@@ -81,34 +87,70 @@
 
 <div class="hero">
   <div class="k">2026년 12월 23일 기준</div>
-  <h1>내 대출,<br/>고위험 주담대일까?</h1>
-  <p>집값·대출·소득을 넣으면 2027년 1분기부터 은행이 따로 보는 기준에 해당하는지 바로 나와요.</p>
+  <h1>내 대출,<br/>괜찮을까?</h1>
+  <p>집값, 대출, 버는 돈만 넣어보세요. 내년부터 은행이 더 깐깐하게 보는 대출인지 바로 알려드려요.</p>
 </div>
 
 <section class="blk">
-  <div class="no">자가진단 계산기</div>
-  <h2>내 DSR과 LTV는?</h2>
+  <div class="no">쉬운 대출 계산기</div>
+  <h2>숫자만 넣어보세요</h2>
   <div class="g">
-    <label>집값 (평가액)<div class="in"><input id="home" type="number" inputmode="decimal" min="0" step="100" value="80000" /><span>만원</span></div></label>
-    <label>받을 주담대<div class="in"><input id="loan" type="number" inputmode="decimal" min="0" step="100" value="42000" /><span>만원</span></div></label>
-    <label>대출 기간<div class="in"><input id="yr" type="number" inputmode="decimal" min="0" step="1" value="30" /><span>년</span></div></label>
-    <label>실제 금리<div class="in"><input id="rate" type="number" inputmode="decimal" min="0" step="0.1" value="4.8" /><span>%</span></div></label>
-    <label class="w">심사할 때 더하는 금리<div class="in"><select id="st"><option value="3">수도권 변동형 (+3.0%p)</option><option value="1.2" selected>수도권 5년 주기형 (+1.2%p)</option><option value="0">직접 확인 전 (+0)</option></select></div></label>
-    <label>올해 연소득<div class="in"><input id="inc" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
-    <label>작년 연소득<div class="in"><input id="inc1" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
-    <label>재작년 연소득<div class="in"><input id="inc2" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
-    <label>다른 빚 월 상환액<div class="in"><input id="etc" type="number" inputmode="decimal" min="0" step="10" value="50" /><span>만원</span></div></label>
-    <label class="w">이미 가진 집 (이번 집 빼고)<div class="in"><select id="own"><option value="0">없음</option><option value="1">1채</option><option value="2">2채 이상</option></select></div></label>
+    <label>집값<div class="in"><input id="home" type="number" inputmode="decimal" min="0" step="100" value="80000" /><span>만원</span></div></label>
+    <label>빌릴 돈<div class="in"><input id="loan" type="number" inputmode="decimal" min="0" step="100" value="42000" /><span>만원</span></div></label>
+    <label>1년에 버는 돈<div class="in"><input id="inc" type="number" inputmode="decimal" min="0" step="100" value="10000" /><span>만원</span></div></label>
+    <label>다른 빚, 매달<div class="in"><input id="etc" type="number" inputmode="decimal" min="0" step="10" value="50" /><span>만원</span></div></label>
   </div>
-  <div class="res" aria-live="polite"><div class="t">내 DSR</div><div class="d num" id="dsr"></div><div class="t num" id="ltv"></div></div>
-  <div class="ba"><div>심사 기준 1년 원리금<b class="num" id="pay"></b></div><div>심사에 쓰는 소득<b class="num" id="use"></b></div></div>
+  <details class="more"><summary>더 정확하게 계산하기</summary>
+  <div class="g">
+    <label>갚는 기간<div class="in"><input id="yr" type="number" inputmode="decimal" min="0" step="1" value="30" /><span>년</span></div></label>
+    <label>대출 금리<div class="in"><input id="rate" type="number" inputmode="decimal" min="0" step="0.1" value="4.8" /><span>%</span></div></label>
+    <label class="w">은행이 심사할 때 더하는 금리<div class="in"><select id="st"><option value="3">수도권, 금리가 바뀌는 대출 (+3.0%p)</option><option value="1.2" selected>수도권, 5년마다 바뀌는 대출 (+1.2%p)</option><option value="0">더하지 않기</option></select></div></label>
+    <label>작년에 번 돈<div class="in"><input id="inc1" type="number" inputmode="decimal" min="0" step="100" value="" placeholder="같으면 빈칸" /><span>만원</span></div></label>
+    <label>재작년에 번 돈<div class="in"><input id="inc2" type="number" inputmode="decimal" min="0" step="100" value="" placeholder="같으면 빈칸" /><span>만원</span></div></label>
+    <label class="w">이미 가진 집 (이번 집 빼고)<div class="in"><select id="own"><option value="0">없음</option><option value="1">1채</option><option value="2">2채 이상</option></select></div></label>
+  </div></details>
+  <div class="res" aria-live="polite"><div class="t">버는 돈 중 빚 갚는 돈</div><div class="d num" id="dsr"></div><div class="t num" id="ltv"></div></div>
+  <div class="ba"><div>1년에 갚는 돈<b class="num" id="pay"></b></div><div>은행이 보는 소득<b class="num" id="use"></b></div></div>
   <div id="ver" style="margin-top:14px"></div>
-  <p class="fine">처음 숫자는 예시예요. 원리금균등상환 기준 어림값이고, 은행은 신용대출·마이너스통장을 다른 방식으로 계산해 DSR이 더 높게 나올 수 있어요. 지방은 더하는 금리가 달라 은행에 확인해 주세요. 실제 대출 가능 금액은 지역별 한도와 심사로 정해집니다. 입력한 숫자는 어디에도 저장하거나 보내지 않아요.</p>
+  <p class="fine">처음 숫자는 예시예요. 매달 같은 금액을 갚는다고 보고 계산한 어림값입니다. 은행은 심사할 때 금리를 조금 더 높게 잡아서, 실제로 내는 돈보다 크게 나와요. 신용대출이나 마이너스통장이 있거나 지방 집이면 결과가 다를 수 있으니 은행에 꼭 확인하세요. 입력한 숫자는 저장하거나 보내지 않아요.</p>
 </section>
 
 <section class="blk">
+  <div class="no">이것만 기억하세요</div>
+  <h2>은행이 더 깐깐하게<br/>보는 대출 2가지</h2>
+  <table><tbody>
+    <tr><td><b>4억 넘게 빌리면서</b><br/>버는 돈의 35% 넘게 빚 갚는 데 쓰는 경우</td></tr>
+    <tr><td><b>집값의 60% 넘게</b> 빌리는 경우</td></tr>
+  </tbody></table>
+  <p class="fine">15억 이하 집 기준이고, 2027년 1분기부터 시작할 예정이에요. 대출이 갑자기 확 줄어드는 게 아니라, 새로 받을 때 금리 할인이 줄거나 심사가 까다로워질 수 있다는 뜻이에요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">집값별로 보기</div>
+  <h2>얼마까지 빌리면 괜찮을까?</h2>
+  <table><thead><tr><th>집값</th><th class="r">여기까지 괜찮아요</th></tr></thead><tbody id="tb" class="num"></tbody></table>
+  <p class="fine">집값의 60%를 계산한 금액이에요. 은행이 보는 집값은 실제 산 가격과 다를 수 있어요. 4억 넘게 빌리면 버는 돈의 35%도 함께 확인하세요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">은행 질문지</div>
+  <h2>그대로 읽으면 되는<br/>질문 7가지</h2>
+  <div class="cnt num" id="cnt"></div>
+  <ul class="ck" id="ck">
+    <li><label><input type="checkbox" /><span><b>제가 버는 돈 중 빚 갚는 돈이 몇 %예요?</b><span>은행에서는 이걸 DSR이라고 불러요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>은행에서는 이 집값을 얼마로 보나요?</b><span>산 가격이 아니라 은행이 매긴 가격으로 계산될 수 있어요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>4억일 때와 넘을 때 금리가 달라요?</b><span>같은 날, 같은 기간으로 두 금액을 나란히 물어보세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>제 소득을 얼마로 보나요?</b><span>소득이 크게 올랐다면 2~3년 평균으로 볼 수 있어요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>금리 할인은 어떻게 받고, 언제까지 유지돼요?</b><span>카드 사용, 급여 이체 같은 조건을 적어두세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>집값을 다 치르는 날에 조건이 바뀔 수 있나요?</b><span>오늘 들은 조건이 언제까지 유효한지 물어보세요.</span></span></label></li>
+    <li><label><input type="checkbox" /><span><b>대출을 일찍 갚으면 수수료가 있나요?</b><span>나중에 다른 은행으로 옮길 때 필요해요.</span></span></label></li>
+  </ul>
+</section>
+
+<section class="blk">
+  <details class="more big"><summary>더 자세히 알고 싶다면</summary>
   <div class="no">기준표</div>
-  <h2>은행이 따로 보는<br/>대출 5가지</h2>
+  <h2>은행이 따로 보는<br/>대출 전체 기준</h2>
   <table><thead><tr><th>이런 대출이면</th><th class="r">위험가중치</th></tr></thead><tbody>
     <tr><td>대출 4억 초과이면서 DSR 35% 초과</td><td class="r"><b>3배</b></td></tr>
     <tr><td>15억 이하 집, LTV 60% 초과</td><td class="r"><b>2배</b></td></tr>
@@ -116,17 +158,8 @@
     <tr><td>25억 초과 집, LTV 40% 초과</td><td class="r"><b>4배</b></td></tr>
     <tr><td>3주택 이상 보유자의 새 주담대</td><td class="r"><b>2.5배</b></td></tr>
   </tbody></table>
-  <p class="fine">위험가중치는 은행이 대출의 위험을 계산할 때 쓰는 숫자예요. 내 이자나 한도가 그만큼 바뀐다는 뜻이 아니고, 은행 부담이 커져 우대금리나 심사가 달라질 수 있다는 의미입니다. 2027년 1분기부터 적용 예정이며 자체 위험 모형을 쓰는 주요 은행이 대상이에요.</p>
-</section>
-
-<section class="blk">
-  <div class="no">집값별 경계선</div>
-  <h2>LTV 60%가 되는 대출액</h2>
-  <table><thead><tr><th>집값 (평가액)</th><th class="r">LTV 60%</th><th class="r">LTV 70%</th></tr></thead><tbody id="tb" class="num"></tbody></table>
-  <p class="fine">15억 이하 집은 대출이 LTV 60% 금액을 넘으면 2배 기준에 해당해요. 정확히 60%면 해당하지 않아요.</p>
-</section>
-
-<section class="blk">
+  <p class="fine">DSR은 버는 돈 중 빚 갚는 돈의 비율, LTV는 집값 중 대출의 비율이에요. 위험가중치는 은행이 대출의 위험을 계산할 때 쓰는 숫자예요. 내 이자나 한도가 그만큼 바뀐다는 뜻이 아니고, 은행 부담이 커져 우대금리나 심사가 달라질 수 있다는 의미입니다. 2027년 1분기부터 적용 예정이며 자체 위험 모형을 쓰는 주요 은행이 대상이에요.</p>
+  <hr/>
   <div class="no">소득이 바뀌었다면</div>
   <h2>심사에 쓰는 소득</h2>
   <table><thead><tr><th>전년보다 소득이</th><th>대출 심사에 쓰는 소득</th></tr></thead><tbody>
@@ -136,24 +169,7 @@
     <tr><td>감소</td><td>최근 1년 소득</td></tr>
   </tbody></table>
   <p class="fine">예고안 기준이며 2027년 1월 시행 예정이에요. 의견을 받는 중이라 시행일과 세부 내용은 바뀔 수 있어요.</p>
-</section>
-
-<section class="blk">
-  <div class="no">은행 질문지</div>
-  <h2>상담할 때 물어볼 7가지</h2>
-  <div class="cnt num" id="cnt"></div>
-  <ul class="ck" id="ck">
-    <li><label><input type="checkbox" /><span><b>제 DSR은 몇 %로 나오나요?</b><span>기존 빚을 어떤 방식으로 넣었는지도 같이 물어보세요.</span></span></label></li>
-    <li><label><input type="checkbox" /><span><b>담보평가액과 LTV는 얼마인가요?</b><span>계약금액이 아니라 은행 평가액으로 계산될 수 있어요.</span></span></label></li>
-    <li><label><input type="checkbox" /><span><b>4억일 때와 4억을 넘을 때 금리가 다른가요?</b><span>같은 날, 같은 기간으로 두 금액을 나란히 받아보세요.</span></span></label></li>
-    <li><label><input type="checkbox" /><span><b>인정되는 제 연소득은 얼마인가요?</b><span>소득이 크게 올랐다면 2~3년 평균이 쓰일 수 있어요.</span></span></label></li>
-    <li><label><input type="checkbox" /><span><b>우대금리 조건은 무엇이고 언제까지 유지되나요?</b><span>카드 실적, 급여이체 같은 조건을 적어두세요.</span></span></label></li>
-    <li><label><input type="checkbox" /><span><b>잔금일에 조건이 바뀔 수 있나요?</b><span>상담 결과의 유효기간과 재심사 여부를 확인합니다.</span></span></label></li>
-    <li><label><input type="checkbox" /><span><b>중도상환수수료는 얼마이고 언제 없어지나요?</b><span>나중에 갈아탈 때 필요한 숫자예요.</span></span></label></li>
-  </ul>
-</section>
-
-<section class="blk">
+  <hr/>
   <div class="no">세 준 집이 있다면</div>
   <h2>1주택자 전세대출도<br/>1월 1일부터 달라져요</h2>
   <table><tbody>
@@ -162,6 +178,7 @@
     <tr><td>무주택자</td><td><b>그대로</b></td></tr>
   </tbody></table>
   <p class="fine">부모·자녀에게 세 준 경우 등 예외가 있어요. 내년 초가 만기라면 올해 안에 갱신계약을 쓸 경우 지금 기준을 적용받는지, 어떤 서류가 필요한지 거래 은행에 바로 확인하세요.</p>
+  </details>
 </section>
 
 <section class="cta">
@@ -185,26 +202,27 @@
   // 원리금균등 월 상환액
   const pay = (p, rate, y) => { const n = y * 12, r = rate / 1200; return r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n; };
   const calc = () => {
-    const [home, loan, yr, rate, inc, inc1, inc2, etc] = ['home', 'loan', 'yr', 'rate', 'inc', 'inc1', 'inc2', 'etc'].map(v);
+    let [home, loan, yr, rate, inc, inc1, inc2, etc] = ['home', 'loan', 'yr', 'rate', 'inc', 'inc1', 'inc2', 'etc'].map(v);
+    if ($('inc1').value === '') inc1 = inc; if ($('inc2').value === '') inc2 = inc1; if ($('etc').value === '') etc = 0;
     if (!(home > 0 && loan >= 0 && yr > 0 && yr <= 50 && rate >= 0 && rate <= 20 && inc > 0 && inc1 >= 0 && inc2 >= 0 && etc >= 0)) {
       $('dsr').textContent = '숫자를 확인해 주세요'; $('ltv').textContent = ''; $('pay').textContent = $('use').textContent = '-'; $('ver').innerHTML = ''; return;
     }
     const up = inc1 > 0 ? inc / inc1 - 1 : 0;
     const use = up > .3 ? (inc2 > 0 ? (inc + inc1 + inc2) / 3 : (inc + inc1) / 2) : up > .2 ? (inc + inc1) / 2 : inc;
     const year = pay(loan, rate + Number($('st').value), yr) * 12 + etc * 12, dsr = year / use * 100, ltv = loan / home * 100;
-    $('dsr').textContent = dsr.toFixed(1) + '%'; $('ltv').textContent = `LTV ${ltv.toFixed(1)}% · 대출 ${man(loan)}`;
+    $('dsr').textContent = dsr.toFixed(1) + '%'; $('ltv').textContent = `대출은 집값의 ${ltv.toFixed(1)}%`;
     $('pay').textContent = man(year); $('use').textContent = man(use);
     const out = [];
-    if (loan > 40000 && dsr > 35) out.push(['4억 초과 + DSR 35% 초과 → 3배 기준', '대출을 4억 이하로 낮추거나 다른 빚을 먼저 줄이면 벗어날 수 있어요.']);
-    if (home > 250000 && ltv > 40) out.push(['25억 초과 집 + LTV 40% 초과 → 4배 기준', `대출이 ${man(home * .4)} 이하면 해당하지 않아요.`]);
-    else if (home > 150000 && ltv > 40) out.push(['15억 초과 집 + LTV 40% 초과 → 3배 기준', `대출이 ${man(home * .4)} 이하면 해당하지 않아요.`]);
-    else if (home <= 150000 && ltv > 60) out.push(['15억 이하 집 + LTV 60% 초과 → 2배 기준', `대출이 ${man(home * .6)} 이하면 해당하지 않아요.`]);
-    if ($('own').value === '2' && loan > 0) out.push(['3주택 이상 → 2.5배 기준', '새로 받는 주담대에 적용될 예정이에요.']);
-    if (dsr > 40) out.push(['DSR 40% 초과', '은행권 한도 40%를 넘어 이 금액은 받기 어려울 수 있어요.']);
-    $('ver').innerHTML = out.length ? out.map(o => `<div class="ver hot"><b>${o[0]}</b>${o[1]}</div>`).join('') : '<div class="ver"><b>해당하는 기준이 없어요</b>그래도 금리는 은행마다 다르니 두세 곳을 비교하세요.</div>';
+    if (loan > 40000 && dsr > 35) out.push(['4억 넘게 빌리고, 버는 돈의 35%도 넘어요', '4억까지만 빌리거나 다른 빚을 먼저 갚으면 괜찮아질 수 있어요.']);
+    if (home > 250000 && ltv > 40) out.push(['25억 넘는 집은 집값의 40%가 기준이에요', `${man(home * .4)}까지만 빌리면 괜찮아요.`]);
+    else if (home > 150000 && ltv > 40) out.push(['15억 넘는 집은 집값의 40%가 기준이에요', `${man(home * .4)}까지만 빌리면 괜찮아요.`]);
+    else if (home <= 150000 && ltv > 60) out.push(['집값의 60% 넘게 빌려요', `${man(home * .6)}까지만 빌리면 괜찮아요.`]);
+    if ($('own').value === '2' && loan > 0) out.push(['집이 3채 이상이 돼요', '새로 받는 집 대출은 은행이 더 깐깐하게 볼 예정이에요.']);
+    if (dsr > 40) out.push(['버는 돈의 40%를 넘어요', '은행 한도를 넘어서 이 금액은 빌리기 어려울 수 있어요.']);
+    $('ver').innerHTML = out.length ? out.map(o => `<div class="ver hot"><b>${o[0]}</b>${o[1]}</div>`).join('') : '<div class="ver"><b>괜찮아요! 깐깐한 기준에 안 걸려요</b>그래도 금리는 은행마다 다르니 두세 곳을 비교하세요.</div>';
   };
   document.querySelectorAll('.g input,.g select').forEach(e => e.addEventListener('input', calc)); calc();
-  $('tb').innerHTML = [3, 4, 5, 6, 7, 8, 10].map(h => `<tr><td><b>${h}억</b></td><td class="r">${man(h * 6000)}</td><td class="r">${man(h * 7000)}</td></tr>`).join('');
+  $('tb').innerHTML = [3, 4, 5, 6, 7, 8, 10].map(h => `<tr><td><b>${h}억</b></td><td class="r">${man(h * 6000)}</td></tr>`).join('');
   const boxes = [...document.querySelectorAll('#ck input')], KEY = 'dsr-check';
   let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
   boxes.forEach((x, i) => x.checked = !!saved[i]);
