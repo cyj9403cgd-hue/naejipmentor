@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>이 급매, 진짜 쌀까? 급매 확인표 | 내집멘토부동산</title>
+<meta name="description" content="부르는 값과 최근 팔린 값만 넣으면 정말 싼 집인지 바로 알려드려요. 계약 전 확인할 8가지도 담았어요." />
+<meta property="og:title" content="이 급매, 진짜 쌀까? 급매 확인표" />
+<meta property="og:description" content="숫자 두 개만 넣으면 바로 나와요. 계약 전 확인할 8가지도 챙기세요." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0F3D2E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{--green:#0F3D2E;--mint:#E6F2EC;--paper:#F7F5EF;--orange:#FF6A2B;--orange-soft:#FFF0E8;--ink:#14201B;--sub:#5B6660;--line:#E3E1D8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#E9E7E0;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .top{position:sticky;top:0;z-index:30;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(247,245,239,.96);border-bottom:1px solid var(--line)}
+  .top .brand{font-weight:900;font-size:15px;color:var(--green)}
+  .top .brand small{font-weight:600;color:var(--sub);font-size:12px;margin-left:6px}
+  .top .tel{font-size:13px;font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:5px 12px}
+  .hero{margin:14px;border-radius:24px;background:var(--green);color:#fff;padding:32px 22px 28px}
+  .hero .k{font-size:13px;font-weight:800;color:#FFB48F}
+  .hero h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.03em;margin:8px 0 12px}
+  .hero p{font-size:15px;color:rgba(255,255,255,.82)}
+  .blk{margin:14px;background:#fff;border-radius:24px;padding:28px 20px;border:1px solid var(--line)}
+  .no{font-size:13px;font-weight:800;color:var(--orange)}
+  h2{font-size:24px;font-weight:900;line-height:1.3;margin:6px 0 16px;letter-spacing:-.03em}
+  .fine{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+  .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .g label{font-size:14px;font-weight:800;display:block}
+  .in{display:flex;align-items:center;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding-right:12px}
+  .in:focus-within{border-color:var(--green);background:#fff}
+  .in input{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 6px 0 12px;font:inherit;font-size:17px;font-weight:700;outline:none}
+  .in span{font-size:14px;color:var(--sub);font-weight:700}
+  .res{margin-top:18px;background:var(--orange-soft);border-radius:18px;padding:18px;text-align:center}
+  .res .t{font-size:14px;font-weight:700;color:#8A3B17}
+  .res .d{font-size:32px;font-weight:900;color:var(--orange);line-height:1.25}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ba div{background:var(--paper);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  .ba b{display:block;font-size:19px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:13px;color:var(--sub)}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  td b{color:var(--green)}
+  .ck{list-style:none;display:grid;gap:4px}
+  .ck label{display:flex;gap:12px;padding:10px 0;cursor:pointer}
+  .ck input{flex:none;width:24px;height:24px;accent-color:var(--green)}
+  .ck b{display:block;font-size:16px}
+  .ck span span{font-size:13.5px;color:var(--sub)}
+  .ck input:checked + span{opacity:.5}
+  .cnt{font-size:14px;font-weight:800;color:var(--green);background:var(--mint);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .help a.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--paper);margin-top:10px}
+  .help b{display:block;font-size:16px}
+  .help span{font-size:13.5px;color:var(--sub)}
+  .help .c{flex:none;color:var(--orange);font-weight:900;font-size:15px}
+  .cta{margin:14px;border-radius:24px;padding:28px 20px;background:var(--green);color:#fff}
+  .cta p{font-size:14.5px;color:rgba(255,255,255,.82);margin-bottom:18px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns a{height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:#fff;color:var(--green)}
+  .btns a.o{background:var(--orange);color:#fff}
+  footer{padding:20px 24px 36px;font-size:12px;color:var(--sub);line-height:1.75}
+  footer b{color:var(--ink)}
+  details.more{margin-top:16px}
+  .more summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--green);padding:12px 14px;background:var(--mint);border-radius:12px}
+  .more[open] summary{margin-bottom:16px}
+  .more.big{margin-top:0}
+  .more hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .in input::placeholder{font-size:14px;font-weight:500;color:#9AA39E}
+  .in select{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 0 0 10px;font:inherit;font-size:15px;font-weight:700;outline:none;color:inherit}
+  .w{grid-column:1/-1}
+  .ver{margin-top:14px;border-radius:14px;padding:14px;font-size:14.5px;font-weight:600;background:var(--mint);color:var(--green)}
+  .ver.hot{background:var(--orange-soft);color:#8A3B17}
+  .ver b{display:block;font-size:17px}
+  .ver + .ver{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top">
+  <a class="brand" href="../../">내집멘토부동산<small>무료자료</small></a>
+  <a class="tel" href="tel:01029778542">전화</a>
+</div>
+
+<div class="hero">
+  <div class="k">2026년 12월 24일 기준</div>
+  <h1>이 급매,<br/>진짜 쌀까?</h1>
+  <p>부르는 값과 최근 팔린 값만 넣어보세요. 정말 싼 집인지 바로 알려드려요.</p>
+</div>
+
+<section class="blk">
+  <div class="no">급매 계산기</div>
+  <h2>숫자 두 개만<br/>넣어보세요</h2>
+  <div class="g">
+    <label>부르는 값<div class="in"><input id="ask" type="number" inputmode="decimal" min="0" step="100" value="38000" /><span>만원</span></div></label>
+    <label>최근 팔린 값<div class="in"><input id="s1" type="number" inputmode="decimal" min="0" step="100" value="40000" /><span>만원</span></div></label>
+  </div>
+  <details class="more"><summary>더 정확하게 계산하기</summary>
+  <div class="g">
+    <label>팔린 값 하나 더<div class="in"><input id="s2" type="number" inputmode="decimal" min="0" step="100" placeholder="없으면 빈칸" /><span>만원</span></div></label>
+    <label>팔린 값 하나 더<div class="in"><input id="s3" type="number" inputmode="decimal" min="0" step="100" placeholder="없으면 빈칸" /><span>만원</span></div></label>
+    <label class="w">예상 수리비<div class="in"><input id="fix" type="number" inputmode="decimal" min="0" step="100" placeholder="없으면 빈칸" /><span>만원</span></div></label>
+  </div></details>
+  <div class="res" aria-live="polite"><div class="t">최근 팔린 값과 비교하면</div><div class="d num" id="diff"></div><div class="t num" id="pct"></div></div>
+  <div class="ba"><div>실제로 드는 돈<b class="num" id="real"></b></div><div>최근 팔린 값 평균<b class="num" id="avg"></b></div></div>
+  <div id="ver" style="margin-top:14px"></div>
+  <p class="fine">처음 숫자는 예시예요. 실제로 드는 돈은 부르는 값에 수리비를 더한 금액이고, 세금과 중개보수는 빠져 있어요. 입력한 숫자는 저장하거나 보내지 않아요.</p>
+</section>
+
+<section class="blk help">
+  <div class="no">어디서 보나요?</div>
+  <h2>여기서 확인하세요</h2>
+  <a class="row" href="https://rt.molit.go.kr/" target="_blank" rel="noopener"><span><b>최근 팔린 값</b><span>국토교통부 실거래가 공개시스템</span></span><span class="c">열기</span></a>
+  <a class="row" href="https://www.iros.go.kr/" target="_blank" rel="noopener"><span><b>집에 걸린 빚</b><span>인터넷등기소 (열람 수수료 있음)</span></span><span class="c">열기</span></a>
+  <p class="fine">집을 팔면 계약한 날부터 30일 안에 신고해요. 그래서 바로 지난주에 팔린 값은 아직 안 보일 수 있어요.</p>
+</section>
+
+<section class="blk">
+  <div class="no">급매 확인표</div>
+  <h2>계약하기 전<br/>확인할 8가지</h2>
+  <div class="cnt num" id="cnt"></div>
+  <ul class="ck" id="ck">
+<li><label><input type="checkbox" /><span><b>최근 3~6개월 안에 팔린 값을 봤어요</b><span>같은 단지, 같은 크기끼리 비교하세요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>취소된 거래는 빼고 봤어요</b><span>신고했다가 취소된 계약도 있어요. '해제' 표시를 확인하세요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>층과 방향도 비교했어요</b><span>1층이나 꼭대기 층은 원래 조금 싸게 팔리는 경우가 많아요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>왜 급하게 파는지 들었어요</b><span>이사 날짜, 세금, 재건축 일정처럼 이유를 물어보세요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>집에 걸린 빚을 확인했어요</b><span>등기부등본을 떼면 대출이나 압류가 있는지 볼 수 있어요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>세입자가 있는지 확인했어요</b><span>언제 나가는지, 보증금은 얼마인지 꼭 물어보세요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>직접 가서 집 상태를 봤어요</b><span>물 샌 자국, 곰팡이, 창틀을 보고 수리비를 더해 보세요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>매달 갚을 돈을 계산했어요</b><span>금리가 1%p 올라도 낼 수 있는 금액인지 보세요.</span></span></label></li>
+  </ul>
+</section>
+
+<section class="blk">
+  <div class="no">부동산 질문지</div>
+  <h2>그대로 읽으면 되는<br/>질문 5가지</h2>
+  <ul class="ck">
+<li><label><input type="checkbox" /><span><b>이 집은 왜 급하게 파나요?</b><span>이유가 분명할수록 판단하기 쉬워요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>언제 내놨고, 값을 내린 적이 있나요?</b><span>오래 안 팔린 집이면 이유가 있을 수 있어요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>같은 크기 집이 최근 얼마에 팔렸나요?</b><span>부르는 값이 아니라 팔린 값을 물어보세요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>잔금 날짜를 꼭 맞춰야 하나요?</b><span>급매는 돈을 빨리 치르는 조건이 붙을 때가 많아요.</span></span></label></li>
+<li><label><input type="checkbox" /><span><b>허가를 받아야 살 수 있는 지역인가요?</b><span>토지거래허가구역이면 절차와 조건이 달라요.</span></span></label></li>
+  </ul>
+</section>
+
+<section class="cta">
+  <h2>이 급매,<br/>같이 봐드릴까요?</h2>
+  <p>평택·아산·천안·안성 등 경기남부·충남 아파트는 계약하기 전에 내집멘토부동산에 먼저 물어보세요.</p>
+  <div class="btns"><a class="o" href="tel:01029778542">전화 상담</a><a href="sms:01029778542">문자 상담</a></div>
+</section>
+
+<footer>
+  <b>내집멘토부동산</b> · 대표공인중개사 최다연<br/>
+  중개사무소 등록번호 44200-2026-00072<br/>
+  충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층 · <a href="tel:01029778542">010-2977-8542</a><br/><br/>
+  ※ 2026년 12월 24일 확인 기준의 일반 정보이며 특정 집의 매수 권유나 금융 자문이 아닙니다.<br/>
+  ※ 대출 한도·금리는 개인·지역·시점에 따라 다르며, 실행 전 은행 상담이 필요합니다.
+</footer>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), v = id => $(id).value === '' ? 0 : Number($(id).value);
+  const man = x => { const n = Math.round(x), e = Math.floor(n / 10000), m = n % 10000; return e ? `${e}억${m ? ' ' + m.toLocaleString() + '만원' : '원'}` : `${n.toLocaleString()}만원`; };
+  const calc = () => {
+    const sold = ['s1', 's2', 's3'].map(v), ask = v('ask'), fix = v('fix'), used = sold.filter(x => x > 0);
+    if (!(ask > 0 && used.length && fix >= 0 && sold.every(x => x >= 0))) {
+      $('diff').textContent = '숫자를 확인해 주세요'; $('pct').textContent = $('ver').textContent = ''; $('real').textContent = $('avg').textContent = '-'; return;
+    }
+    const avg = used.reduce((a, b) => a + b) / used.length, real = ask + fix, d = Math.round(avg - real), p = (Math.abs(d) / avg * 100).toFixed(1);
+    $('real').textContent = man(real); $('avg').textContent = man(avg);
+    $('diff').textContent = d > 0 ? man(d) + ' 싸요' : d < 0 ? man(-d) + ' 비싸요' : '같아요';
+    $('pct').textContent = d ? `${p}% 차이` : '';
+    const [hot, t, s] = d > 0 ? [0, '팔린 값보다는 싸요', '이제 왜 싼지 확인할 차례예요. 아래 8가지를 살펴보세요.'] : [1, '급매라고 보기 어려워요', '최근 팔린 값과 같거나 더 비싸요. 값을 더 낮출 수 있는지 물어보세요.'];
+    $('ver').innerHTML = `<div class="ver${hot ? ' hot' : ''}"><b>${t}</b>${s}</div>`;
+  };
+  document.querySelectorAll('.g input').forEach(e => e.addEventListener('input', calc)); calc();
+  const boxes = [...document.querySelectorAll('#ck input')], KEY = 'quick-sale-check';
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  boxes.forEach((x, i) => x.checked = !!saved[i]);
+  const count = () => { $('cnt').textContent = `${boxes.length}개 중 ${boxes.filter(x => x.checked).length}개 확인`; };
+  boxes.forEach(x => x.addEventListener('change', () => { count(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); count();
+})();
+</script>
+</body>
+</html>
