@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>이 급매, 진짜 쌀까? 급매 확인표 | 내집멘토부동산</title>
-<meta name="description" content="부르는 값과 최근 팔린 값만 넣으면 정말 싼 집인지 바로 알려드려요. 계약 전 확인할 8가지도 담았어요." />
-<meta property="og:title" content="이 급매, 진짜 쌀까? 급매 확인표" />
-<meta property="og:description" content="숫자 두 개만 넣으면 바로 나와요. 계약 전 확인할 8가지도 챙기세요." />
+<title>급매 사기 전 10단계 확인표 | 내집멘토부동산</title>
+<meta name="description" content="진짜 시세 찾는 법부터 등기부 읽기, 세입자, 허가 지역, 세금 계산, 계약서 문구까지. 급매 사기 전 10단계." />
+<meta property="og:title" content="급매 사기 전 10단계 확인표" />
+<meta property="og:description" content="진짜 시세 찾는 법부터 등기부 읽기, 세입자, 허가 지역, 세금 계산, 계약서 문구까지. 급매 사기 전 10단계." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0F3D2E" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -76,6 +76,22 @@
   .ver.hot{background:var(--orange-soft);color:#8A3B17}
   .ver b{display:block;font-size:17px}
   .ver + .ver{margin-top:10px}
+  .toc a{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:700}
+  .toc a i{font-style:normal;color:var(--orange);font-weight:900;width:18px}
+  h3{font-size:16.5px;font-weight:900;margin:22px 0 8px;color:var(--green)}
+  ol.st{list-style:none;counter-reset:s;display:grid;gap:12px}
+  ol.st li{counter-increment:s;position:relative;padding-left:36px;font-size:15px}
+  ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+  .go{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--mint);margin-top:8px}
+  .go b{display:block;font-size:15.5px}.go small{font-size:13px;color:var(--sub)}.go em{flex:none;font-style:normal;color:var(--orange);font-weight:900}
+  .stop{margin-top:18px;border-radius:14px;padding:14px 16px;background:var(--orange-soft);color:#8A3B17;font-size:14.5px}
+  .stop b{display:block;font-size:15.5px;margin-bottom:4px}
+  .say{position:relative;margin-top:10px;border-radius:14px;padding:14px 16px 46px;background:var(--paper);font-size:14.5px}
+  .say b{display:block;color:var(--green);margin-bottom:2px}
+  .say button{position:absolute;right:10px;bottom:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;font-weight:800;color:var(--green);cursor:pointer}
+  .blk{scroll-margin-top:60px}
+  .lead{font-size:15px;color:var(--sub);margin:-6px 0 14px}
+  tr.sum td{font-weight:900;color:var(--orange);font-size:16px}
 </style>
 </head>
 <body>
@@ -86,64 +102,133 @@
 </div>
 
 <div class="hero">
-  <div class="k">2026년 12월 24일 기준</div>
-  <h1>이 급매,<br/>진짜 쌀까?</h1>
-  <p>부르는 값과 최근 팔린 값만 넣어보세요. 정말 싼 집인지 바로 알려드려요.</p>
+  <div class="k">2026년 12월 24일 기준 · 급매 확인표</div>
+  <h1>이 급매,<br/>잡아도 될까?</h1>
+  <p>어디서 무엇을 봐야 하는지, 이상하면 어떻게 해야 하는지 10단계로 정리했어요. 순서대로 따라만 하세요.</p>
 </div>
 
-<section class="blk">
-  <div class="no">급매 계산기</div>
-  <h2>숫자 두 개만<br/>넣어보세요</h2>
-  <div class="g">
-    <label>부르는 값<div class="in"><input id="ask" type="number" inputmode="decimal" min="0" step="100" value="38000" /><span>만원</span></div></label>
-    <label>최근 팔린 값<div class="in"><input id="s1" type="number" inputmode="decimal" min="0" step="100" value="40000" /><span>만원</span></div></label>
+<section class="blk toc">
+  <div class="no">한눈에 보기</div>
+  <h2>필요한 곳부터 보세요</h2>
+  <a href="#s1"><i>1</i>진짜 시세 찾기</a><a href="#s2"><i>2</i>파는 이유 확인하기</a><a href="#s3"><i>3</i>집에 걸린 빚 보기</a><a href="#s4"><i>4</i>세입자 확인하기</a><a href="#s5"><i>5</i>허가 지역 확인하기</a><a href="#s6"><i>6</i>더 떨어질지 보기</a><a href="#s7"><i>7</i>집에 직접 가보기</a><a href="#s8"><i>8</i>진짜 드는 돈 계산하기</a><a href="#s9"><i>9</i>값 깎는 말과 계약서 문구</a><a href="#s10"><i>10</i>마지막 판정</a>
+</section>
+
+<section class="blk" id="s1">
+  <div class="no">1단계 · 진짜 시세 찾기</div>
+  <h2>팔린 값에도<br/>가짜 신호가 있어요</h2>
+  <p class="lead">실거래가 목록의 맨 위 숫자 하나만 보면 틀리기 쉬워요. 걸러낼 거래부터 걸러내세요.</p>
+<h3>어디서 보나요?</h3><a class="go" href="https://rt.molit.go.kr/" target="_blank" rel="noopener"><span><b>국토교통부 실거래가</b><small>실제로 신고된 값</small></span><em>열기</em></a>
+<a class="go" href="https://kbland.kr/" target="_blank" rel="noopener"><span><b>KB부동산</b><small>은행이 대출할 때 많이 참고하는 시세</small></span><em>열기</em></a>
+<a class="go" href="https://new.land.naver.com/" target="_blank" rel="noopener"><span><b>네이버 부동산</b><small>지금 나와 있는 다른 매물</small></span><em>열기</em></a>
+<h3>이렇게 보세요</h3><ol class="st"><li><b>전용면적이 똑같은 집</b>만 최근 6개월치를 모으세요. 같은 34평이라도 타입이 다르면 값이 달라요.</li><li><b>취소된 거래는 빼세요.</b> 줄이 그어져 있거나 해제 날짜가 적혀 있어요.</li><li><b>'직거래'는 따로 보세요.</b> 가족끼리 싸게 넘긴 거래가 섞여 있을 수 있어요.</li><li><b>1층과 맨 위층은 빼고</b> 비슷한 층끼리 비교하세요.</li><li><b>등기일이 오래 비어 있는지</b> 보세요. 계약하고 몇 달이 지났는데 비어 있다면 아직 잔금을 안 치렀을 수 있어요.</li><li>네이버 부동산에서 <b>같은 크기 매물을 낮은 값 순으로</b> 보세요. 비슷한 값이 여러 개면 급매가 아니라 그냥 요즘 시세예요.</li></ol>
+<p class="fine">계약하고 30일 안에 신고하기 때문에 최근 한 달 거래는 다 안 보일 수 있어요. 그 사이 값은 단지 앞 부동산 두세 곳에 "제일 최근에 얼마에 계약됐어요?"라고 물어보세요.</p><div class="stop"><b>이러면 멈추세요</b>비교할 거래가 1~2건뿐이거나, 비슷한 값의 매물이 여러 개 쌓여 있을 때. 값이 더 내려갈 여지가 있어요.</div>
+</section>
+
+<section class="blk" id="s2">
+  <div class="no">2단계 · 파는 이유 확인하기</div>
+  <h2>이유를 알면<br/>깎을 수 있는지 보여요</h2>
+  <p class="lead">말로만 듣지 말고, 그 말이 맞는지 확인할 방법까지 챙기세요.</p>
+<table><thead><tr><th>파는 이유</th><th>이렇게 확인하고 움직이세요</th></tr></thead><tbody><tr><td><b>이사 갈 집 잔금이 급해요</b></td><td>잔금 날짜를 물어보세요. 그 날짜에 맞춰주는 대신 값을 더 깎아볼 수 있어요.</td></tr><tr><td><b>세금 때문에 날짜가 정해졌어요</b></td><td>언제까지 팔아야 하는지 물어보세요. 날짜가 가까울수록 협상하기 좋아요.</td></tr><tr><td><b>대출 이자가 부담돼요</b></td><td>3단계 등기부에서 빌린 돈을 꼭 보세요. 집값보다 빚이 크면 위험해요.</td></tr><tr><td><b>재건축·리모델링 단지예요</b></td><td>앞으로 낼 돈(분담금)과, 사면 새 집 받을 자격이 넘어오는지를 조합과 구청에 확인하세요.</td></tr><tr><td><b>집에 문제가 있어요</b></td><td>누수, 소음, 수리 이력을 관리사무소에 물어보세요.</td></tr><tr><td><b>이유를 얼버무려요</b></td><td>가장 조심할 경우예요. 답을 들을 때까지 돈을 보내지 마세요.</td></tr></tbody></table>
+<div class="stop"><b>이러면 멈추세요</b>"다른 사람이 오늘 계약한대요"라며 가계약금부터 보내라고 할 때. 적은 돈도 돌려받기 어려울 수 있어요.</div>
+</section>
+
+<section class="blk" id="s3">
+  <div class="no">3단계 · 집에 걸린 빚 보기</div>
+  <h2>등기부등본,<br/>이 단어만 찾으세요</h2>
+  <p class="lead">집 한 채에 1,100원이면 볼 수 있어요. 계약 전, 잔금 치르는 날, 두 번은 꼭 떼세요.</p>
+<h3>어디서 보나요?</h3><a class="go" href="https://www.iros.go.kr/" target="_blank" rel="noopener"><span><b>인터넷등기소</b><small>열람할 때 '말소사항 포함'을 고르면 지난 기록까지 보여요</small></span><em>열기</em></a>
+<h3>이렇게 읽으세요</h3><table><thead><tr><th>이 단어가 보이면</th><th>뜻과 할 일</th></tr></thead><tbody><tr><td><b>소유자 이름</b><br/>(갑구)</td><td>계약하러 나온 사람 신분증과 같은지 보세요. 부부 공동이면 두 사람 모두 확인해요.</td></tr><tr><td><b>압류·가압류<br/>경매개시결정</b></td><td>집주인이 돈을 못 갚아 묶인 집이에요. 풀리기 전에는 계약하지 마세요.</td></tr><tr><td><b>가등기·가처분</b></td><td>나중에 집을 뺏길 수도 있는 표시예요. 전문가 확인 없이 사지 마세요.</td></tr><tr><td><b>신탁</b></td><td>집주인이 마음대로 팔 수 없는 집이에요. 신탁원부를 떼고 신탁회사 동의를 확인하세요.</td></tr><tr><td><b>근저당권</b><br/>(을구)</td><td>집을 담보로 빌린 돈이에요. 적힌 금액은 보통 실제 빚의 110~120% 정도예요. 잔금 날 갚고 지우는 조건을 계약서에 쓰세요.</td></tr><tr><td><b>임차권등기</b></td><td>전에 살던 세입자가 보증금을 못 받았다는 뜻이에요.</td></tr></tbody></table>
+<div class="stop"><b>이러면 멈추세요</b>빚과 세입자 보증금을 더한 돈이 집값에 가깝거나 더 클 때. 잔금을 줘도 빚이 다 안 지워질 수 있어요.</div>
+</section>
+
+<section class="blk" id="s4">
+  <div class="no">4단계 · 세입자 확인하기</div>
+  <h2>내가 원하는 날<br/>들어갈 수 있나요?</h2>
+  <p class="lead">세입자가 있어서 싼 집이 많아요. 못 들어가면 싸게 산 의미가 없어요.</p>
+<ol class="st"><li><b>임대차계약서</b>를 보여달라고 하세요. 끝나는 날과 보증금을 봅니다.</li><li><b>전입세대확인서</b>로 실제 누가 사는지 보세요. 주민센터에서 떼고, 계약 전이라면 집주인에게 떼어 달라고 하면 쉬워요.</li><li>세입자가 <b>'더 살겠다'고 했는지</b> 물어보세요. 끝나기 6개월 전부터 2개월 전 사이에 2년 더 살겠다고 요구할 수 있어요.</li><li>나간다고 했다면 <b>말이 아니라 글로</b> 받아 달라고 하세요.</li></ol>
+<p class="fine">내가 직접 살 집이라면 등기를 넘겨받는 시점이 중요해요. 넘겨받기 전에 세입자가 이미 더 살겠다고 했다면 내보내기 어려울 수 있어요.</p><div class="stop"><b>이러면 멈추세요</b>"세입자는 알아서 나갈 거예요"라는 말만 있고, 글로 남긴 것이 없을 때.</div>
+</section>
+
+<section class="blk" id="s5">
+  <div class="no">5단계 · 허가 지역 확인하기</div>
+  <h2>허가 없이는<br/>못 사는 동네가 있어요</h2>
+  <p class="lead">토지거래허가구역에서는 구청 허가를 받아야 하고, 산 사람이 직접 들어가 살아야 해요.</p>
+<table><thead><tr><th>경기도에서 허가가 필요한 곳</th><th>언제까지</th></tr></thead><tbody><tr><td>수원 장안·팔달·영통, 성남 분당·수정·중원, 용인 수지, 안양 동안, 광명, 과천, 의왕, 하남</td><td><b>2027년<br/>6월 30일</b></td></tr><tr><td>화성 동탄, 용인 기흥, 구리</td><td><b>2027년<br/>12월 31일</b></td></tr></tbody></table>
+<p class="fine">2026년 12월 18일 발표 기준이에요. 허가를 받으면 4개월 안에 들어가 2년을 살아야 해요. 세입자가 있는 집은 미뤄주는 경우가 있어 구청에 확인하세요. 위에 없는 지역도 따로 묶인 땅이 있을 수 있어요.</p><h3>내 집 주소로 확인하기</h3><a class="go" href="https://www.eum.go.kr/" target="_blank" rel="noopener"><span><b>토지이음</b><small>주소를 넣고 '토지거래허가구역' 글자가 있는지 보세요</small></span><em>열기</em></a>
+<div class="stop"><b>이러면 멈추세요</b>전세를 끼고 사려는데 허가 지역일 때. 허가가 안 나올 수 있어요.</div>
+</section>
+
+<section class="blk" id="s6">
+  <div class="no">6단계 · 더 떨어질지 보기</div>
+  <h2>지금 싸도<br/>내년에 더 쌀 수 있어요</h2>
+  <p class="lead">새 아파트가 한꺼번에 들어오면 전세값부터 내려가고, 집값도 따라 내려가기 쉬워요.</p>
+<h3>어디서 보나요?</h3><a class="go" href="https://asil.kr/" target="_blank" rel="noopener"><span><b>아실</b><small>매물이 늘었는지, 새 아파트가 몇 채 들어오는지</small></span><em>열기</em></a>
+<a class="go" href="https://stat.molit.go.kr/" target="_blank" rel="noopener"><span><b>국토교통 통계누리</b><small>'미분양주택현황' 검색: 안 팔린 새 아파트 수</small></span><em>열기</em></a>
+<a class="go" href="https://www.k-apt.go.kr/" target="_blank" rel="noopener"><span><b>K-apt 공동주택관리정보</b><small>단지 관리비와 수리에 쓸 모아둔 돈</small></span><em>열기</em></a>
+<h3>이렇게 판단하세요</h3><table><thead><tr><th>볼 것</th><th>더 기다려도 되는 신호</th></tr></thead><tbody><tr><td><b>매물 수</b></td><td>석 달 전보다 계속 늘고 있어요</td></tr><tr><td><b>새 아파트 입주</b></td><td>2년 안에 옆 동네까지 큰 단지가 여러 개 들어와요</td></tr><tr><td><b>미분양</b></td><td>우리 시 숫자가 몇 달째 늘고 있어요</td></tr><tr><td><b>전세값</b></td><td>같은 단지 전세가 내려가고 있어요</td></tr></tbody></table>
+<div class="stop"><b>이러면 멈추세요</b>네 가지 중 세 가지가 나쁜 쪽일 때. 2~3년 안에 다시 팔아야 한다면 서두르지 마세요.</div>
+</section>
+
+<section class="blk" id="s7">
+  <div class="no">7단계 · 집에 직접 가보기</div>
+  <h2>낮에 한 번,<br/>밤에 한 번</h2>
+  <p class="lead">급매는 빨리 결정하라고 재촉받기 쉬워요. 그래도 두 번은 가보세요.</p>
+<ol class="st"><li><b>천장 모서리와 베란다 벽</b>: 물 샌 자국, 새로 칠한 부분이 있는지 보세요.</li><li><b>화장실과 싱크대 아래</b>: 물을 틀고 내려가는 속도와 냄새를 확인하세요.</li><li><b>창틀과 보일러</b>: 바꾼 해를 물어보세요. 오래됐으면 수리비에 넣으세요.</li><li><b>밤 9시쯤</b>: 주차 자리와 위층 소리를 확인하세요.</li><li><b>관리사무소</b>: 밀린 관리비, 누수 신고, 곧 할 큰 공사가 있는지 물어보세요.</li></ol>
+</section>
+
+<section class="blk" id="s8">
+  <div class="no">8단계 · 진짜 드는 돈 계산하기</div>
+  <h2>집값 말고<br/>얼마가 더 필요할까?</h2>
+  <p class="lead">세금, 중개보수, 수리비까지 넣으면 싸게 산 줄 알았던 집이 아닐 수도 있어요.</p>
+  <div class="g" style="margin-top:14px">
+<label>부르는 값<div class="in"><input id="ask" type="number" inputmode="decimal" min="0" step="100" value="38000" /><span>만원</span></div></label>
+<label>1단계에서 찾은 시세<div class="in"><input id="mkt" type="number" inputmode="decimal" min="0" step="100" value="40000" /><span>만원</span></div></label>
+<label>수리비<div class="in"><input id="fix" type="number" inputmode="decimal" min="0" step="100" value="1000" /><span>만원</span></div></label>
+<label>빌릴 돈<div class="in"><input id="loan" type="number" inputmode="decimal" min="0" step="100" value="22000" /><span>만원</span></div></label>
+<label>대출 금리<div class="in"><input id="rate" type="number" inputmode="decimal" min="0" step="0.1" value="4.8" /><span>%</span></div></label>
+<label>갚는 기간<div class="in"><input id="yr" type="number" inputmode="decimal" min="0" step="1" value="30" /><span>년</span></div></label>
+<label>집 크기 (전용면적)<div class="in"><select id="big"><option value="0">85㎡ 이하</option><option value="1">85㎡ 넘음</option></select></div></label>
+<label>생애 첫 집인가요?<div class="in"><select id="first"><option value="0">아니요</option><option value="1">네</option></select></div></label>
   </div>
-  <details class="more"><summary>더 정확하게 계산하기</summary>
-  <div class="g">
-    <label>팔린 값 하나 더<div class="in"><input id="s2" type="number" inputmode="decimal" min="0" step="100" placeholder="없으면 빈칸" /><span>만원</span></div></label>
-    <label>팔린 값 하나 더<div class="in"><input id="s3" type="number" inputmode="decimal" min="0" step="100" placeholder="없으면 빈칸" /><span>만원</span></div></label>
-    <label class="w">예상 수리비<div class="in"><input id="fix" type="number" inputmode="decimal" min="0" step="100" placeholder="없으면 빈칸" /><span>만원</span></div></label>
-  </div></details>
-  <div class="res" aria-live="polite"><div class="t">최근 팔린 값과 비교하면</div><div class="d num" id="diff"></div><div class="t num" id="pct"></div></div>
-  <div class="ba"><div>실제로 드는 돈<b class="num" id="real"></b></div><div>최근 팔린 값 평균<b class="num" id="avg"></b></div></div>
-  <div id="ver" style="margin-top:14px"></div>
-  <p class="fine">처음 숫자는 예시예요. 실제로 드는 돈은 부르는 값에 수리비를 더한 금액이고, 세금과 중개보수는 빠져 있어요. 입력한 숫자는 저장하거나 보내지 않아요.</p>
+  <div class="res" aria-live="polite"><div class="t">내 통장에 있어야 할 돈</div><div class="d num" id="cash"></div><div class="t num" id="mon"></div></div>
+  <table style="margin-top:12px" class="num"><tbody id="rows"></tbody></table>
+  <div id="ver"></div>
+  <p class="fine">처음 숫자는 예시예요. 이 집을 사서 집이 한 채가 되는 경우로 계산해요. 이미 집이 있으면 세금이 크게 늘 수 있어요. 중개보수는 받을 수 있는 최대 금액이고 부가세는 빠져 있어요. 생애 첫 집은 12억 이하일 때 세금을 200만원까지 깎는 것으로 봤어요(조건 확인 필요). 등기 비용과 이사비는 따로 준비하세요. 입력한 숫자는 저장하거나 보내지 않아요.</p>
 </section>
 
-<section class="blk help">
-  <div class="no">어디서 보나요?</div>
-  <h2>여기서 확인하세요</h2>
-  <a class="row" href="https://rt.molit.go.kr/" target="_blank" rel="noopener"><span><b>최근 팔린 값</b><span>국토교통부 실거래가 공개시스템</span></span><span class="c">열기</span></a>
-  <a class="row" href="https://www.iros.go.kr/" target="_blank" rel="noopener"><span><b>집에 걸린 빚</b><span>인터넷등기소 (열람 수수료 있음)</span></span><span class="c">열기</span></a>
-  <p class="fine">집을 팔면 계약한 날부터 30일 안에 신고해요. 그래서 바로 지난주에 팔린 값은 아직 안 보일 수 있어요.</p>
+<section class="blk" id="s9">
+  <div class="no">9단계 · 값 깎는 말과 계약서 문구</div>
+  <h2>그대로 복사해서<br/>쓰세요</h2>
+  <h3>값을 깎을 때</h3>
+<div class="say"><b>날짜를 맞춰줄 수 있을 때</b><span>잔금 날짜는 원하시는 대로 맞출게요. 대신 최근 거래된 값을 기준으로 조금 더 조정해 주실 수 있을까요?</span><button type="button">복사</button></div>
+<div class="say"><b>고칠 곳이 보일 때</b><span>창틀이랑 화장실 수리 견적을 받아봤는데 비용이 꽤 나와요. 그만큼 빼주시면 바로 계약할 수 있어요.</span><button type="button">복사</button></div>
+<div class="say"><b>비슷한 매물이 있을 때</b><span>같은 크기가 비슷한 값에 더 나와 있어서 고민 중이에요. 값이 조정되면 이 집으로 결정하고 싶어요.</span><button type="button">복사</button></div>
+  <h3>계약서에 넣을 문구</h3>
+<div class="say"><b>집에 걸린 빚 지우기</b><span>매도인은 잔금 지급과 동시에 등기부상 근저당권 등 모든 권리를 말소한다.</span><button type="button">복사</button></div>
+<div class="say"><b>계약한 뒤 새 빚 막기</b><span>매도인은 계약일부터 소유권 이전일까지 새로운 담보권이나 임차권 등을 설정하지 않으며, 위반하면 매수인은 계약을 해제하고 계약금 반환과 손해배상을 청구할 수 있다.</span><button type="button">복사</button></div>
+<div class="say"><b>세입자가 나가기로 했을 때</b><span>매도인은 잔금일까지 현 임차인을 퇴거시키고 집을 비운 상태로 인도한다. 이를 지키지 못하면 매수인은 계약을 해제할 수 있고, 매도인은 받은 돈을 즉시 돌려준다.</span><button type="button">복사</button></div>
+<div class="say"><b>대출이 안 나올 때</b><span>매수인의 잘못 없이 대출이 승인되지 않으면 계약은 무효로 하고, 매도인은 계약금을 즉시 돌려준다.</span><button type="button">복사</button></div>
+<div class="say"><b>숨은 고장이 나왔을 때</b><span>잔금일부터 6개월 안에 누수 등 중대한 하자가 발견되면 매도인이 수리비를 부담한다.</span><button type="button">복사</button></div>
+  <p class="fine">예시 문구예요. 집주인이 동의해야 넣을 수 있고, 상황에 따라 고쳐 써야 해요. 계약 전에 공인중개사나 법무사에게 꼭 보여주세요.</p>
 </section>
 
-<section class="blk">
-  <div class="no">급매 확인표</div>
-  <h2>계약하기 전<br/>확인할 8가지</h2>
-  <div class="cnt num" id="cnt"></div>
+<section class="blk" id="s10">
+  <div class="no">10단계 · 마지막 판정</div>
+  <h2>해당되는 것에<br/>모두 체크하세요</h2>
   <ul class="ck" id="ck">
-<li><label><input type="checkbox" /><span><b>최근 3~6개월 안에 팔린 값을 봤어요</b><span>같은 단지, 같은 크기끼리 비교하세요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>취소된 거래는 빼고 봤어요</b><span>신고했다가 취소된 계약도 있어요. '해제' 표시를 확인하세요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>층과 방향도 비교했어요</b><span>1층이나 꼭대기 층은 원래 조금 싸게 팔리는 경우가 많아요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>왜 급하게 파는지 들었어요</b><span>이사 날짜, 세금, 재건축 일정처럼 이유를 물어보세요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>집에 걸린 빚을 확인했어요</b><span>등기부등본을 떼면 대출이나 압류가 있는지 볼 수 있어요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>세입자가 있는지 확인했어요</b><span>언제 나가는지, 보증금은 얼마인지 꼭 물어보세요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>직접 가서 집 상태를 봤어요</b><span>물 샌 자국, 곰팡이, 창틀을 보고 수리비를 더해 보세요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>매달 갚을 돈을 계산했어요</b><span>금리가 1%p 올라도 낼 수 있는 금액인지 보세요.</span></span></label></li>
+<li><label><input type="checkbox" data-h="0" /><span><b>비교할 만한 최근 거래를 찾지 못했어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="0" /><span><b>비슷한 값의 매물이 여러 개 있어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="0" /><span><b>파는 이유를 분명히 듣지 못했어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="1" /><span><b>등기부에 압류, 가등기, 신탁 같은 단어가 있어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="1" /><span><b>빚과 보증금을 더하면 집값에 가까워요</b></span></label></li>
+<li><label><input type="checkbox" data-h="1" /><span><b>세입자가 나가는 날을 글로 받지 못했어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="1" /><span><b>허가 지역인지 아직 확인하지 않았어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="0" /><span><b>새 아파트가 많이 들어오거나 매물이 계속 늘어요</b></span></label></li>
+<li><label><input type="checkbox" data-h="0" /><span><b>집을 한 번만 봤거나 안 보고 결정하려 해요</b></span></label></li>
+<li><label><input type="checkbox" data-h="0" /><span><b>금리가 1%p 오르면 매달 내기 어려워요</b></span></label></li>
   </ul>
-</section>
-
-<section class="blk">
-  <div class="no">부동산 질문지</div>
-  <h2>그대로 읽으면 되는<br/>질문 5가지</h2>
-  <ul class="ck">
-<li><label><input type="checkbox" /><span><b>이 집은 왜 급하게 파나요?</b><span>이유가 분명할수록 판단하기 쉬워요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>언제 내놨고, 값을 내린 적이 있나요?</b><span>오래 안 팔린 집이면 이유가 있을 수 있어요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>같은 크기 집이 최근 얼마에 팔렸나요?</b><span>부르는 값이 아니라 팔린 값을 물어보세요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>잔금 날짜를 꼭 맞춰야 하나요?</b><span>급매는 돈을 빨리 치르는 조건이 붙을 때가 많아요.</span></span></label></li>
-<li><label><input type="checkbox" /><span><b>허가를 받아야 살 수 있는 지역인가요?</b><span>토지거래허가구역이면 절차와 조건이 달라요.</span></span></label></li>
-  </ul>
+  <div id="fin" aria-live="polite"></div>
+  <p class="fine">판단을 돕는 참고용이에요. 체크가 없어도 안전하다는 보장은 아니니 계약 전에 전문가와 한 번 더 확인하세요.</p>
 </section>
 
 <section class="cta">
@@ -158,30 +243,47 @@
   충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층 · <a href="tel:01029778542">010-2977-8542</a><br/><br/>
   ※ 2026년 12월 24일 확인 기준의 일반 정보이며 특정 집의 매수 권유나 금융 자문이 아닙니다.<br/>
   ※ 대출 한도·금리는 개인·지역·시점에 따라 다르며, 실행 전 은행 상담이 필요합니다.
+  <br/>※ 세금·수수료·허가구역은 바뀔 수 있으니 계약 전에 위택스, 시·군·구청, 인터넷등기소에서 다시 확인하세요.
 </footer>
 </div>
 <script>
 (() => {
   const $ = id => document.getElementById(id), v = id => $(id).value === '' ? 0 : Number($(id).value);
   const man = x => { const n = Math.round(x), e = Math.floor(n / 10000), m = n % 10000; return e ? `${e}억${m ? ' ' + m.toLocaleString() + '만원' : '원'}` : `${n.toLocaleString()}만원`; };
-  const calc = () => {
-    const sold = ['s1', 's2', 's3'].map(v), ask = v('ask'), fix = v('fix'), used = sold.filter(x => x > 0);
-    if (!(ask > 0 && used.length && fix >= 0 && sold.every(x => x >= 0))) {
-      $('diff').textContent = '숫자를 확인해 주세요'; $('pct').textContent = $('ver').textContent = ''; $('real').textContent = $('avg').textContent = '-'; return;
-    }
-    const avg = used.reduce((a, b) => a + b) / used.length, real = ask + fix, d = Math.round(avg - real), p = (Math.abs(d) / avg * 100).toFixed(1);
-    $('real').textContent = man(real); $('avg').textContent = man(avg);
-    $('diff').textContent = d > 0 ? man(d) + ' 싸요' : d < 0 ? man(-d) + ' 비싸요' : '같아요';
-    $('pct').textContent = d ? `${p}% 차이` : '';
-    const [hot, t, s] = d > 0 ? [0, '팔린 값보다는 싸요', '이제 왜 싼지 확인할 차례예요. 아래 8가지를 살펴보세요.'] : [1, '급매라고 보기 어려워요', '최근 팔린 값과 같거나 더 비싸요. 값을 더 낮출 수 있는지 물어보세요.'];
-    $('ver').innerHTML = `<div class="ver${hot ? ' hot' : ''}"><b>${t}</b>${s}</div>`;
+  const pay = (p, rate, y) => { const n = y * 12, r = rate / 1200; return r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n; };
+  // 취득세(1주택) + 지방교육세 + 농어촌특별세, 단위 만원
+  const tax = (p, big, first) => {
+    const r = p <= 60000 ? 1 : p <= 90000 ? p / 10000 * 2 / 3 - 3 : 3;
+    let a = p * r / 100; if (first && p <= 120000) a = Math.max(0, a - 200);
+    return a * 1.1 + (big ? p * .002 : 0);
   };
-  document.querySelectorAll('.g input').forEach(e => e.addEventListener('input', calc)); calc();
-  const boxes = [...document.querySelectorAll('#ck input')], KEY = 'quick-sale-check';
+  const fee = p => p < 5000 ? Math.min(p * .006, 25) : p < 20000 ? Math.min(p * .005, 80) : p * (p < 90000 ? .004 : p < 120000 ? .005 : p < 150000 ? .006 : .007);
+  const calc = () => {
+    const [ask, mkt, fix, loan, rate, yr] = ['ask', 'mkt', 'fix', 'loan', 'rate', 'yr'].map(v);
+    if (!(ask > 0 && mkt > 0 && fix >= 0 && loan >= 0 && loan <= ask && rate >= 0 && rate <= 20 && yr > 0 && yr <= 50)) {
+      $('cash').textContent = '숫자를 확인해 주세요'; $('mon').textContent = ''; $('rows').innerHTML = $('ver').innerHTML = ''; return;
+    }
+    const t = tax(ask, $('big').value === '1', $('first').value === '1'), f = fee(ask), total = ask + t + f + fix, gap = Math.round(mkt - ask - fix);
+    $('cash').textContent = man(total - loan);
+    $('mon').textContent = loan ? `매달 약 ${man(pay(loan, rate, yr))} · 금리 1%p 오르면 약 ${man(pay(loan, rate + 1, yr))}` : '대출 없이 사는 경우';
+    $('rows').innerHTML = [['집값', ask], ['세금 (취득세 등)', t], ['중개보수 (최대)', f], ['수리비', fix]].map(r => `<tr><td>${r[0]}</td><td class="r">${man(r[1])}</td></tr>`).join('') + `<tr class="sum"><td>모두 더하면</td><td class="r">${man(total)}</td></tr>`;
+    $('ver').innerHTML = gap > 0 ? `<div class="ver"><b>수리비를 빼고도 시세보다 ${man(gap)} 싸요 (${(gap / mkt * 100).toFixed(1)}%)</b>나머지 단계에서 걸리는 것이 없는지 확인하세요.</div>` : `<div class="ver hot"><b>수리비까지 넣으면 싼 집이 아니에요</b>${man(Math.max(0, mkt - fix))}보다 낮아야 시세보다 싸게 사는 거예요.</div>`;
+  };
+  document.querySelectorAll('.g input,.g select').forEach(e => e.addEventListener('input', calc)); calc();
+  const boxes = [...document.querySelectorAll('#ck input')], KEY = 'quick-sale-flags';
   let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
   boxes.forEach((x, i) => x.checked = !!saved[i]);
-  const count = () => { $('cnt').textContent = `${boxes.length}개 중 ${boxes.filter(x => x.checked).length}개 확인`; };
-  boxes.forEach(x => x.addEventListener('change', () => { count(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); count();
+  const judge = () => {
+    const on = boxes.filter(x => x.checked), hard = on.some(x => x.dataset.h === '1');
+    const [c, t, s] = hard ? ['hot', '지금은 계약하지 마세요', '돈을 잃거나 못 들어갈 수 있는 문제가 있어요. 이 문제부터 풀려야 해요.'] : on.length >= 3 ? ['hot', '조금 더 기다리세요', `확인할 것이 ${on.length}개 남았어요. 하나씩 풀고 다시 판단하세요.`] : on.length ? ['', '거의 다 왔어요', `남은 ${on.length}개만 확인하고 결정하세요.`] : ['', '걸리는 것이 없다면 협상해 볼 만해요', '9단계 문구로 값을 조정해 보세요.'];
+    $('fin').innerHTML = `<div class="ver ${c}"><b>${t}</b>${s}</div>`;
+  };
+  boxes.forEach(x => x.addEventListener('change', () => { judge(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); judge();
+  document.querySelectorAll('.say button').forEach(b => b.addEventListener('click', async () => {
+    const s = b.previousElementSibling;
+    try { await navigator.clipboard.writeText(s.textContent); b.textContent = '복사됐어요'; } catch (e) { getSelection().selectAllChildren(s); b.textContent = '길게 눌러 복사'; }
+    setTimeout(() => b.textContent = '복사', 1800);
+  }));
 })();
 </script>
 </body>
