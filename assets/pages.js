@@ -30,6 +30,13 @@ window.PAGES = {
   ],
   free: [
     {
+      link: "free/quick-sale-check/",
+      photo: "",
+      badge: "무료자료 · 확인표",
+      title: "급매 사기 전 10단계 확인표",
+      desc: "진짜 시세 찾는 법, 등기부 위험 단어, 드는 돈 계산기, 값 깎는 말과 계약서 문구까지 모았어요."
+    },
+    {
       link: "free/dsr-check/",
       photo: "",
       badge: "무료자료 · 계산기",
