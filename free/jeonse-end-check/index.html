@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>전세 만기 확인표 | 내집멘토부동산</title>
+<meta name="description" content="내 날짜 계산기, 5% 계산기, 집주인에게 보낼 문자, 거절당했을 때 할 일까지. 세입자용 9단계." />
+<meta property="og:title" content="전세 만기 확인표" />
+<meta property="og:description" content="내 날짜 계산기, 5% 계산기, 집주인에게 보낼 문자, 거절당했을 때 할 일까지. 세입자용 9단계." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0F3D2E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{--green:#0F3D2E;--mint:#E6F2EC;--paper:#F7F5EF;--orange:#FF6A2B;--orange-soft:#FFF0E8;--ink:#14201B;--sub:#5B6660;--line:#E3E1D8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#E9E7E0;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .top{position:sticky;top:0;z-index:30;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(247,245,239,.96);border-bottom:1px solid var(--line)}
+  .top .brand{font-weight:900;font-size:15px;color:var(--green)}
+  .top .brand small{font-weight:600;color:var(--sub);font-size:12px;margin-left:6px}
+  .top .tel{font-size:13px;font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:5px 12px}
+  .hero{margin:14px;border-radius:24px;background:var(--green);color:#fff;padding:32px 22px 28px}
+  .hero .k{font-size:13px;font-weight:800;color:#FFB48F}
+  .hero h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.03em;margin:8px 0 12px}
+  .hero p{font-size:15px;color:rgba(255,255,255,.82)}
+  .blk{margin:14px;background:#fff;border-radius:24px;padding:28px 20px;border:1px solid var(--line)}
+  .no{font-size:13px;font-weight:800;color:var(--orange)}
+  h2{font-size:24px;font-weight:900;line-height:1.3;margin:6px 0 16px;letter-spacing:-.03em}
+  .fine{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+  .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .g label{font-size:14px;font-weight:800;display:block}
+  .in{display:flex;align-items:center;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding-right:12px}
+  .in:focus-within{border-color:var(--green);background:#fff}
+  .in input{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 6px 0 12px;font:inherit;font-size:17px;font-weight:700;outline:none}
+  .in span{font-size:14px;color:var(--sub);font-weight:700}
+  .res{margin-top:18px;background:var(--orange-soft);border-radius:18px;padding:18px;text-align:center}
+  .res .t{font-size:14px;font-weight:700;color:#8A3B17}
+  .res .d{font-size:32px;font-weight:900;color:var(--orange);line-height:1.25}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ba div{background:var(--paper);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  .ba b{display:block;font-size:19px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:13px;color:var(--sub)}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  td b{color:var(--green)}
+  .ck{list-style:none;display:grid;gap:4px}
+  .ck label{display:flex;gap:12px;padding:10px 0;cursor:pointer}
+  .ck input{flex:none;width:24px;height:24px;accent-color:var(--green)}
+  .ck b{display:block;font-size:16px}
+  .ck span span{font-size:13.5px;color:var(--sub)}
+  .ck input:checked + span{opacity:.5}
+  .cnt{font-size:14px;font-weight:800;color:var(--green);background:var(--mint);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .help a.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--paper);margin-top:10px}
+  .help b{display:block;font-size:16px}
+  .help span{font-size:13.5px;color:var(--sub)}
+  .help .c{flex:none;color:var(--orange);font-weight:900;font-size:15px}
+  .cta{margin:14px;border-radius:24px;padding:28px 20px;background:var(--green);color:#fff}
+  .cta p{font-size:14.5px;color:rgba(255,255,255,.82);margin-bottom:18px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns a{height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:#fff;color:var(--green)}
+  .btns a.o{background:var(--orange);color:#fff}
+  footer{padding:20px 24px 36px;font-size:12px;color:var(--sub);line-height:1.75}
+  footer b{color:var(--ink)}
+  details.more{margin-top:16px}
+  .more summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--green);padding:12px 14px;background:var(--mint);border-radius:12px}
+  .more[open] summary{margin-bottom:16px}
+  .more.big{margin-top:0}
+  .more hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .in input::placeholder{font-size:14px;font-weight:500;color:#9AA39E}
+  .in select{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 0 0 10px;font:inherit;font-size:15px;font-weight:700;outline:none;color:inherit}
+  .w{grid-column:1/-1}
+  .ver{margin-top:14px;border-radius:14px;padding:14px;font-size:14.5px;font-weight:600;background:var(--mint);color:var(--green)}
+  .ver.hot{background:var(--orange-soft);color:#8A3B17}
+  .ver b{display:block;font-size:17px}
+  .ver + .ver{margin-top:10px}
+  .toc a{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:700}
+  .toc a i{font-style:normal;color:var(--orange);font-weight:900;width:18px}
+  h3{font-size:16.5px;font-weight:900;margin:22px 0 8px;color:var(--green)}
+  ol.st{list-style:none;counter-reset:s;display:grid;gap:12px}
+  ol.st li{counter-increment:s;position:relative;padding-left:36px;font-size:15px}
+  ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+  .go{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--mint);margin-top:8px}
+  .go b{display:block;font-size:15.5px}.go small{font-size:13px;color:var(--sub)}.go em{flex:none;font-style:normal;color:var(--orange);font-weight:900}
+  .stop{margin-top:18px;border-radius:14px;padding:14px 16px;background:var(--orange-soft);color:#8A3B17;font-size:14.5px}
+  .stop b{display:block;font-size:15.5px;margin-bottom:4px}
+  .say{position:relative;margin-top:10px;border-radius:14px;padding:14px 16px 46px;background:var(--paper);font-size:14.5px}
+  .say b{display:block;color:var(--green);margin-bottom:2px}
+  .say button{position:absolute;right:10px;bottom:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;font-weight:800;color:var(--green);cursor:pointer}
+  .blk{scroll-margin-top:60px}
+  .lead{font-size:15px;color:var(--sub);margin:-6px 0 14px}
+  tr.sum td{font-weight:900;color:var(--orange);font-size:16px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top">
+  <a class="brand" href="../../">내집멘토부동산<small>무료자료</small></a>
+  <a class="tel" href="tel:01029778542">전화</a>
+</div>
+
+<div class="hero">
+  <div class="k">2026년 12월 28일 기준 · 세입자용</div>
+  <h1>전세 만기,<br/>언제 뭐라고 말할까?</h1>
+  <p>내 날짜 계산부터 집주인에게 보낼 문자, 거절당했을 때 할 일까지 9단계로 정리했어요.</p>
+</div>
+
+<section class="blk toc">
+  <div class="no">한눈에 보기</div>
+  <h2>필요한 곳부터 보세요</h2>
+  <a href="#s1"><i>1</i>내 날짜 계산하기</a><a href="#s2"><i>2</i>아직 쓸 수 있는지 확인하기</a><a href="#s3"><i>3</i>5%가 얼마인지 계산하기</a><a href="#s4"><i>4</i>집주인에게 문자 보내기</a><a href="#s5"><i>5</i>거절당했을 때</a><a href="#s6"><i>6</i>재계약서 쓰기 전에</a><a href="#s7"><i>7</i>이사 간다면 보증금 지키기</a><a href="#s8"><i>8</i>더 살까, 이사할까, 집을 살까</a><a href="#s9"><i>9</i>마지막 점검</a>
+</section>
+
+<section class="blk" id="s1">
+  <div class="no">1단계 · 내 날짜 계산하기</div>
+  <h2>만기일만 넣으면<br/>말해야 할 날이 나와요</h2>
+  <p class="lead">'2년 더 살게요'는 전세가 끝나기 6개월 전부터 2개월 전 사이에 집주인에게 닿아야 해요.</p>
+  <div class="g"><label class="w">전세 끝나는 날 (계약서에 적힌 날)<div class="in"><input id="end" type="date" /></div></label></div>
+  <div class="res" aria-live="polite"><div class="t" id="safeT">이 날까지는 말해두세요</div><div class="d num" id="safe"></div><div class="t" id="state"></div></div>
+  <table style="margin-top:12px" class="num"><tbody id="dates"></tbody></table>
+  <p class="fine">마지막 날은 세는 방법에 따라 하루 정도 다르게 볼 수 있어요. 그래서 하루 앞당겨 계산했고, 만기 3개월 전에 미리 말하는 것을 권해요. 보낸 날이 아니라 집주인이 받은 날이 중요해요.</p>
+  <div class="stop"><b>둘 다 아무 말 없이 기간이 지났다면</b>같은 조건으로 자동으로 이어져요. 이때 세입자는 언제든 나가겠다고 말할 수 있고, 집주인이 그 말을 들은 날부터 3개월 뒤에 계약이 끝나요.</div>
+</section>
+
+<section class="blk" id="s2">
+  <div class="no">2단계 · 아직 쓸 수 있는지 확인하기</div>
+  <h2>딱 한 번 쓰는 권리,<br/>이미 썼을까?</h2>
+  <p class="lead">같은 집에서 재계약을 했어도 이 권리를 안 쓴 경우가 있어요. 지난 계약서와 문자를 찾아보세요.</p>
+  <table><thead><tr><th>지난번에 이랬다면</th><th>이번에는</th></tr></thead><tbody>
+  <tr><td><b>처음 계약하고 첫 만기예요</b></td><td>쓸 수 있어요.</td></tr>
+  <tr><td><b>말없이 자동으로 이어졌어요</b></td><td>쓴 것으로 보지 않아요. 이번에 쓸 수 있어요.</td></tr>
+  <tr><td><b>'계약갱신요구권'을 쓴다고 했어요</b></td><td>이미 썼어요. 이번에는 집주인과 새로 협의해야 해요.</td></tr>
+  <tr><td><b>서로 합의해서 다시 썼어요</b></td><td>계약서에 '갱신요구권 사용'이라는 말이 있는지 보세요. 없다면 남아 있을 가능성이 커요.</td></tr>
+  </tbody></table>
+  <div class="stop"><b>이미 썼다면 서두르세요</b>5% 제한 없이 시세대로 부를 수 있어요. 만기 6개월 전부터 주변 전세를 보고 8단계를 먼저 읽으세요.</div>
+</section>
+
+<section class="blk" id="s3">
+  <div class="no">3단계 · 5% 계산하기</div>
+  <h2>얼마까지<br/>올려줄 수 있을까?</h2>
+  <p class="lead">권리를 써서 더 살 때는 보증금도 월세도 5%까지만 올릴 수 있어요. 무조건 5%를 올려줘야 한다는 뜻은 아니에요.</p>
+  <div class="g">
+<label>지금 보증금<div class="in"><input id="dep" type="number" inputmode="decimal" min="0" step="100" value="30000" /><span>만원</span></div></label>
+<label>지금 월세<div class="in"><input id="wol" type="number" inputmode="decimal" min="0" step="1" value="0" /><span>만원</span></div></label>
+<label class="w">집주인이 부른 보증금<div class="in"><input id="ask" type="number" inputmode="decimal" min="0" step="100" value="35000" /><span>만원</span></div></label>
+  </div>
+  <div class="res" aria-live="polite"><div class="t">보증금은 최대</div><div class="d num" id="max"></div><div class="t num" id="more"></div></div>
+  <div id="ver"></div>
+  <p class="fine">처음 숫자는 예시예요. 시·도 조례로 5%보다 낮게 정한 곳이 있을 수 있으니 구청에 확인하세요. 전세를 월세로 바꾸자는 요구는 계산이 달라지니 바로 답하지 말고 먼저 상담하세요. 입력한 숫자는 저장하거나 보내지 않아요.</p>
+</section>
+
+<section class="blk" id="s4">
+  <div class="no">4단계 · 집주인에게 문자 보내기</div>
+  <h2>전화 말고<br/>글로 남기세요</h2>
+  <p class="lead">나중에 "그런 말 못 들었다"고 하면 증명해야 해요. 문자를 보내고 답장까지 받아두세요.</p>
+<div class="say"><b>더 살겠다고 할 때 (핵심 문자)</b><span>안녕하세요, 세입자입니다. ○○○○년 ○월 ○일에 전세가 끝나는데 2년 더 살고 싶습니다. 주택임대차보호법에 따른 계약갱신요구권을 사용하겠습니다. 확인하시면 답장 부탁드립니다.</span><button type="button">복사</button></div>
+<div class="say"><b>5%보다 많이 부를 때</b><span>말씀 주셔서 감사합니다. 저는 계약갱신요구권을 사용해서 2년 더 살려고 합니다. 이 경우 5% 안에서 조정하는 것으로 알고 있어서, 그 안에서 맞춰주시면 감사하겠습니다.</span><button type="button">복사</button></div>
+<div class="say"><b>답장이 없을 때</b><span>지난번에 보내드린 계약갱신 요구 문자 확인하셨을까요? 기한이 있어서 다시 연락드립니다. 답장이 어려우시면 내용증명으로도 보내드리겠습니다.</span><button type="button">복사</button></div>
+  <h3>답장이 끝까지 없다면</h3>
+<a class="go" href="https://www.epost.go.kr/" target="_blank" rel="noopener"><span><b>인터넷우체국 내용증명</b><small>언제 어떤 내용을 보냈는지 우체국이 증명해줘요</small></span><em>열기</em></a>
+  <ol class="st" style="margin-top:14px"><li>등기부에서 <b>지금 집주인 이름</b>부터 확인하세요. 그 사이 집이 팔렸을 수 있어요.</li><li>부부 공동 소유라면 <b>두 사람 모두</b>에게 보내세요.</li><li>문자 화면은 <b>날짜와 번호가 보이게</b> 캡처해 두세요.</li></ol>
+  <div class="stop"><b>이 말은 조심하세요</b>"생각해 볼게요", "아마 나갈 것 같아요" 같은 말은 나중에 다툼이 돼요. 정하기 전에는 "정해지면 문자로 말씀드릴게요"라고만 하세요.</div>
+</section>
+
+<section class="blk" id="s5">
+  <div class="no">5단계 · 거절당했을 때</div>
+  <h2>거절할 수 있는<br/>이유는 정해져 있어요</h2>
+  <p class="lead">"시세대로 받고 싶어서"는 거절 이유가 안 돼요. 아래에 해당하는지 보세요.</p>
+  <table><thead><tr><th>집주인이 말한 이유</th><th>이렇게 확인하세요</th></tr></thead><tbody>
+  <tr><td><b>내가 들어가 살 거예요</b></td><td>집주인, 부모, 자녀가 살 때는 거절할 수 있어요. 누가 언제 들어오는지 글로 받으세요.</td></tr>
+  <tr><td><b>집을 팔 거예요</b></td><td>판다는 것만으로는 거절 이유가 안 돼요. 다만 새 주인이 직접 살겠다고 하면 거절될 수 있어 등기 날짜를 꼭 확인하세요.</td></tr>
+  <tr><td><b>월세가 밀렸잖아요</b></td><td>두 달 치 금액만큼 밀린 적이 있으면 거절할 수 있어요. 입금 내역을 확인하세요.</td></tr>
+  <tr><td><b>허락 없이 남에게 빌려줬어요</b></td><td>동의 없이 다시 세를 줬다면 거절할 수 있어요.</td></tr>
+  <tr><td><b>집을 크게 망가뜨렸어요</b></td><td>일부러 또는 큰 실수로 망가뜨렸을 때예요. 생활하다 생긴 흠집은 사진으로 남기고 따져보세요.</td></tr>
+  <tr><td><b>재건축해요</b></td><td>계약할 때 미리 알렸는지, 안전 문제가 있는지 등 조건이 있어요. 계약서를 다시 보세요.</td></tr>
+  <tr><td><b>이사비를 줄게요</b></td><td>서로 합의해 보상을 받으면 거절이 돼요. 금액과 날짜를 글로 정하기 전에는 답하지 마세요.</td></tr>
+  </tbody></table>
+<div class="say"><b>직접 산다고 할 때 보낼 문자</b><span>직접 들어와 사신다는 말씀 확인했습니다. 어느 분이 언제 들어오시는지 문자로 알려주시면 이사 준비에 참고하겠습니다.</span><button type="button">복사</button></div>
+  <h3>이사한 뒤 거짓말 확인하는 법</h3>
+  <ol class="st"><li>주민센터에 <b>신분증, 예전 계약서, 거절당한 문자</b>를 가져가세요.</li><li>그 집의 <b>'확정일자 부여현황'</b>을 보여달라고 하세요. 새 세입자가 있는지 볼 수 있어요.</li><li>2년이 지나기 전에 특별한 이유 없이 다른 사람에게 세를 줬다면 <b>손해배상</b>을 요구할 수 있어요.</li></ol>
+  <p class="fine">배상금은 ① 월세로 바꿔 계산한 석 달 치 ② 새 세입자에게 더 받은 돈의 2년 치 ③ 실제로 손해 본 돈 중 가장 큰 금액이에요. 새 세입자가 확정일자를 안 받았으면 기록에 안 나올 수 있어요.</p>
+  <h3>혼자 풀기 어렵다면</h3>
+<a class="go" href="tel:132"><span><b>대한법률구조공단 132</b><small>무료 법률 상담</small></span><em>전화</em></a>
+<a class="go" href="https://www.easylaw.go.kr/" target="_blank" rel="noopener"><span><b>찾기쉬운 생활법령</b><small>'주택임대차' 검색: 쉬운 말로 된 법 설명</small></span><em>열기</em></a>
+</section>
+
+<section class="blk" id="s6">
+  <div class="no">6단계 · 재계약서 쓰기 전에</div>
+  <h2>살던 집이라도<br/>등기부는 다시 보세요</h2>
+  <p class="lead">2년 사이 집주인 빚이 늘었을 수 있어요. 보증금을 올려주기 전이 가장 중요한 때예요.</p>
+<a class="go" href="https://www.iros.go.kr/" target="_blank" rel="noopener"><span><b>인터넷등기소</b><small>돈을 보내는 날 한 번 더 떼세요</small></span><em>열기</em></a>
+  <ol class="st" style="margin-top:14px"><li><b>새로 생긴 빚이 있는지</b> 보세요. 올려준 돈은 그 빚보다 뒤로 밀릴 수 있어요.</li><li><b>예전 계약서를 버리지 마세요.</b> 처음 보증금의 순서를 지켜주는 증거예요.</li><li>올려준 금액으로 계약서를 쓰고 <b>확정일자를 새로</b> 받으세요.</li><li>금액이 바뀌었다면 <b>30일 안에 임대차 신고</b>를 하세요. 보증금 6천만원이나 월세 30만원을 넘으면 대상이에요.</li><li>보증보험에 들었다면 <b>연장 신청</b>을 하세요. 자동으로 이어지지 않을 수 있어요.</li></ol>
+  <h3>재계약서에 넣을 문구</h3>
+<div class="say"><b>이어지는 계약이라고 쓰기</b><span>본 계약은 ○○○○년 ○월 ○일 체결한 임대차계약을 갱신하는 계약이며, 임차인은 계약갱신요구권을 행사하여 보증금을 5% 이내에서 증액한다.</span><button type="button">복사</button></div>
+<div class="say"><b>새 빚 막기</b><span>임대인은 증액 보증금을 받은 날의 다음 날까지 새로운 담보권을 설정하지 않으며, 위반하면 임차인은 계약을 해지하고 보증금 반환을 청구할 수 있다.</span><button type="button">복사</button></div>
+<div class="say"><b>권리를 안 쓰고 합의했을 때</b><span>본 재계약은 당사자 합의에 따른 것이며, 임차인은 이번 계약에서 계약갱신요구권을 행사하지 않았음을 확인한다.</span><button type="button">복사</button></div>
+  <p class="fine">예시 문구예요. 집주인이 동의해야 넣을 수 있고 상황에 따라 고쳐 써야 해요. 쓰기 전에 공인중개사나 법률 전문가에게 보여주세요.</p>
+  <div class="stop"><b>이러면 멈추세요</b>등기부에 압류, 가압류, 경매, 신탁이 새로 생겼을 때. 보증금을 더 보내지 말고 먼저 상담하세요.</div>
+</section>
+
+<section class="blk" id="s7">
+  <div class="no">7단계 · 이사 간다면 보증금 지키기</div>
+  <h2>돈 받기 전에<br/>짐부터 빼지 마세요</h2>
+  <p class="lead">짐을 빼고 주소를 옮기면 보증금을 먼저 돌려받을 힘이 약해질 수 있어요.</p>
+<div class="say"><b>나가겠다고 할 때 (만기 2개월 전까지)</b><span>안녕하세요, 세입자입니다. ○○○○년 ○월 ○일 만기에 맞춰 이사하려고 합니다. 재계약은 하지 않겠습니다. 만기일에 보증금을 돌려받을 수 있도록 준비 부탁드립니다. 확인하시면 답장 부탁드립니다.</span><button type="button">복사</button></div>
+  <h3>만기일에 돈을 못 준다고 하면</h3>
+  <ol class="st"><li>"다음 세입자가 들어와야 준다"는 말은 <b>돌려줄 날을 미룰 이유가 안 돼요.</b> 언제 줄지 글로 받으세요.</li><li>법원에 <b>임차권등기명령</b>을 신청하세요. 이사를 가도 보증금 순서를 지켜주는 기록이에요. 만기가 지난 뒤에 할 수 있어요.</li><li><b>등기부에 올라간 것을 눈으로 확인한 뒤</b> 짐을 빼고 주소를 옮기세요. 신청만 하고 나가면 안 돼요.</li><li>보증보험에 들었다면 보험사에 <b>신청 기한과 서류</b>를 바로 물어보세요.</li></ol>
+<a class="go" href="https://ecfs.scourt.go.kr/" target="_blank" rel="noopener"><span><b>대법원 전자소송</b><small>임차권등기명령을 온라인으로 신청할 수 있어요</small></span><em>열기</em></a>
+  <div class="stop"><b>새 집 계약은 천천히</b>보증금 돌려받을 날이 글로 정해지기 전에 새 집 계약금부터 보내면, 두 집 사이에서 돈이 묶일 수 있어요.</div>
+</section>
+
+<section class="blk" id="s8">
+  <div class="no">8단계 · 더 살까, 이사할까, 집을 살까</div>
+  <h2>전망 말고<br/>내 상황으로 고르세요</h2>
+  <p class="lead">내년 집값과 전세값은 전문가들도 의견이 갈려요. 아래 표에서 나와 가까운 줄을 찾아보세요.</p>
+  <table><thead><tr><th>이런 상황이면</th><th>먼저 해볼 것</th></tr></thead><tbody>
+  <tr><td><b>권리가 남아 있고 집이 마음에 들어요</b></td><td>4단계 문자부터 보내세요. 2년의 시간을 벌 수 있어요. 이렇게 연장한 뒤에는 중간에 나갈 수도 있어요(말한 뒤 3개월).</td></tr>
+  <tr><td><b>권리를 이미 썼어요</b></td><td>같은 단지 전세 매물 수와 값을 보고 집주인과 먼저 협의하세요.</td></tr>
+  <tr><td><b>집주인 빚이 많이 늘었어요</b></td><td>5%만 올려준다고 해도 다시 생각하세요. 싼 것보다 돌려받는 것이 먼저예요.</td></tr>
+  <tr><td><b>5년 넘게 살 동네를 정했어요</b></td><td>집을 사는 것도 같이 비교하세요. 매달 내는 돈이 버는 돈에 맞는지부터 보세요.</td></tr>
+  <tr><td><b>2~3년 안에 옮길 수 있어요</b></td><td>세금과 중개보수가 드니 집을 서둘러 사지 마세요.</td></tr>
+  </tbody></table>
+  <h3>집을 사는 쪽도 궁금하다면</h3>
+<a class="go" href="../dsr-check/"><span><b>쉬운 대출 계산기</b><small>내가 빌려도 괜찮은 금액인지</small></span><em>보기</em></a>
+<a class="go" href="../quick-sale-check/"><span><b>급매 10단계 확인표</b><small>싸게 나온 집, 사도 되는지</small></span><em>보기</em></a>
+</section>
+
+<section class="blk" id="s9">
+  <div class="no">9단계 · 마지막 점검</div>
+  <h2>끝낸 것에<br/>체크하세요</h2>
+  <ul class="ck" id="ck">
+<li><label><input type="checkbox" /><span><b>계약서에서 만기일을 확인했어요</b></span></label></li>
+<li><label><input type="checkbox" /><span><b>권리를 이미 썼는지 확인했어요</b></span></label></li>
+<li><label><input type="checkbox" /><span><b>등기부에서 지금 집주인과 빚을 봤어요</b></span></label></li>
+<li><label><input type="checkbox" /><span><b>더 살지 나갈지 정했어요</b></span></label></li>
+<li><label><input type="checkbox" /><span><b>기한 안에 문자를 보냈어요</b></span></label></li>
+<li><label><input type="checkbox" /><span><b>집주인 답장을 캡처해 뒀어요</b></span></label></li>
+<li><label><input type="checkbox" /><span><b>보증금을 주고받을 날을 글로 정했어요</b></span></label></li>
+  </ul>
+  <div id="fin" aria-live="polite"></div>
+</section>
+
+<section class="cta">
+  <h2>더 살지, 집을 살지<br/>고민되시나요?</h2>
+  <p>평택·아산·천안·안성 등 경기남부·충남에서 이사나 내 집을 고민 중이라면 내집멘토부동산에 먼저 물어보세요.</p>
+  <div class="btns"><a class="o" href="tel:01029778542">전화 상담</a><a href="sms:01029778542">문자 상담</a></div>
+</section>
+
+<footer>
+  <b>내집멘토부동산</b> · 대표공인중개사 최다연<br/>
+  중개사무소 등록번호 44200-2026-00072<br/>
+  충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층 · <a href="tel:01029778542">010-2977-8542</a><br/><br/>
+  ※ 2026년 12월 28일 확인 기준의 일반 정보이며 법률 자문이 아닙니다. 다툼이 있으면 법률 전문가와 상담하세요.<br/>
+  ※ 집(주택) 임대차 기준이며, 법과 제도는 바뀔 수 있으니 국가법령정보센터에서 다시 확인하세요.
+</footer>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), num = id => Number($(id).value || 0);
+  const man = x => { const n = Math.round(x), e = Math.floor(n / 10000), m = n % 10000; return e ? `${e}억${m ? ' ' + m.toLocaleString() + '만원' : '원'}` : `${n.toLocaleString()}만원`; };
+  const back = (d, m) => { const r = new Date(d.getFullYear(), d.getMonth() - m, 1); r.setDate(Math.min(d.getDate(), new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate())); return r; };
+  const ko = d => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const init = new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
+  $('end').value = `${init.getFullYear()}-${String(init.getMonth() + 1).padStart(2, '0')}-${String(init.getDate()).padStart(2, '0')}`;
+  const dates = () => {
+    const p = $('end').value.split('-').map(Number);
+    if (p.length !== 3 || !p[0]) { $('safe').textContent = '만기일을 넣어주세요'; $('state').textContent = ''; $('dates').innerHTML = ''; return; }
+    const end = new Date(p[0], p[1] - 1, p[2]), from = back(end, 6), safe = back(end, 3), last = back(end, 2);
+    last.setDate(last.getDate() - 1);
+    const left = Math.round((last - today) / 864e5);
+    $('safeT').textContent = today <= safe ? '이 날까지는 말해두세요' : '권하는 날이 지났어요';
+    $('safe').textContent = today <= safe ? ko(safe) : left >= 0 ? '오늘 바로 말하세요' : '먼저 상담하세요';
+    $('state').textContent = today > end ? '만기일이 지났어요. 바로 상담을 받아보세요.' : left < 0 ? '말할 수 있는 기간이 지났을 수 있어요. 1단계 아래 설명을 보세요.' : today < from ? '아직 기간 전이에요. 시작일을 달력에 적어두세요.' : `지금 말할 수 있어요. 마지막 날까지 ${left}일 남았어요.`;
+    $('dates').innerHTML = [['말할 수 있는 첫날', from], ['권하는 날 (3개월 전)', safe], ['늦어도 이 날까지', last], ['전세 끝나는 날', end]].map(r => `<tr><td>${r[0]}</td><td class="r"><b>${ko(r[1])}</b></td></tr>`).join('');
+  };
+  $('end').addEventListener('input', dates); dates();
+  const calc = () => {
+    const d = num('dep'), w = num('wol'), a = num('ask');
+    if (!(d >= 0 && w >= 0 && a >= 0 && d + w > 0)) { $('max').textContent = '숫자를 확인해 주세요'; $('more').textContent = ''; $('ver').innerHTML = ''; return; }
+    const m = Math.floor(d * 1.05 + 1e-6);
+    $('max').textContent = man(m);
+    $('more').textContent = `지금보다 최대 ${man(m - d)} 더` + (w ? ` · 월세는 최대 ${(Math.floor(w * 10.5 + 1e-6) / 10).toLocaleString()}만원` : '');
+    $('ver').innerHTML = !a ? '' : a > m ? `<div class="ver hot"><b>5%보다 ${man(a - m)} 많아요</b>권리를 쓴다면 이만큼은 거절할 수 있어요. 4단계 문자를 보내세요.</div>` : `<div class="ver"><b>5% 안이에요</b>주변 전세값과 비교해 보고 협의하세요.</div>`;
+  };
+  ['dep', 'wol', 'ask'].forEach(i => $(i).addEventListener('input', calc)); calc();
+  const boxes = [...document.querySelectorAll('#ck input')], KEY = 'jeonse-end-check';
+  let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  boxes.forEach((x, i) => x.checked = !!saved[i]);
+  const judge = () => { const r = boxes.filter(x => !x.checked).length; $('fin').innerHTML = r ? `<div class="ver hot"><b>${r}개 남았어요</b>위에서부터 하나씩 끝내세요.</div>` : '<div class="ver"><b>준비가 끝났어요</b>문자와 계약서는 이사할 때까지 보관하세요.</div>'; };
+  boxes.forEach(x => x.addEventListener('change', () => { judge(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); judge();
+  document.querySelectorAll('.say button').forEach(b => b.addEventListener('click', async () => {
+    const s = b.previousElementSibling;
+    try { await navigator.clipboard.writeText(s.textContent); b.textContent = '복사됐어요'; } catch (e) { getSelection().selectAllChildren(s); b.textContent = '길게 눌러 복사'; }
+    setTimeout(() => b.textContent = '복사', 1800);
+  }));
+})();
+</script>
+</body>
+</html>
