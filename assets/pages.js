@@ -30,6 +30,13 @@ window.PAGES = {
   ],
   free: [
     {
+      link: "free/jeonse-end-check/",
+      photo: "",
+      badge: "무료자료 · 확인표",
+      title: "전세 만기 확인표",
+      desc: "만기일만 넣으면 언제까지 말해야 하는지 바로 나와요. 5% 계산기와 집주인에게 보낼 문자도 담았어요."
+    },
+    {
       link: "free/quick-sale-check/",
       photo: "",
       badge: "무료자료 · 확인표",
