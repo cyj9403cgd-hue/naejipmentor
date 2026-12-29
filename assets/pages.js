@@ -30,6 +30,13 @@ window.PAGES = {
   ],
   free: [
     {
+      link: "free/house-tax-check/",
+      photo: "",
+      badge: "무료자료 · 확인표",
+      title: "집 세금 확인표",
+      desc: "산 날과 팔 날을 넣으면 팔 때 세금이 있는지 알려드려요. 규제지역 날짜, 영수증 목록, 세무사에게 보낼 질문도 담았어요."
+    },
+    {
       link: "free/jeonse-end-check/",
       photo: "",
       badge: "무료자료 · 확인표",

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>집 세금 확인표 | 내집멘토부동산</title>
+<meta name="description" content="팔 때 세금이 있는지 바로 확인하고, 규제지역이었던 날짜, 영수증 목록, 세무사에게 보낼 질문까지. 집이 한 채인 분을 위한 9단계." />
+<meta property="og:title" content="집 세금 확인표" />
+<meta property="og:description" content="팔 때 세금이 있는지 바로 확인하고, 규제지역이었던 날짜, 영수증 목록, 세무사에게 보낼 질문까지. 집이 한 채인 분을 위한 9단계." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0F3D2E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{--green:#0F3D2E;--mint:#E6F2EC;--paper:#F7F5EF;--orange:#FF6A2B;--orange-soft:#FFF0E8;--ink:#14201B;--sub:#5B6660;--line:#E3E1D8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#E9E7E0;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .top{position:sticky;top:0;z-index:30;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(247,245,239,.96);border-bottom:1px solid var(--line)}
+  .top .brand{font-weight:900;font-size:15px;color:var(--green)}
+  .top .brand small{font-weight:600;color:var(--sub);font-size:12px;margin-left:6px}
+  .top .tel{font-size:13px;font-weight:800;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:5px 12px}
+  .hero{margin:14px;border-radius:24px;background:var(--green);color:#fff;padding:32px 22px 28px}
+  .hero .k{font-size:13px;font-weight:800;color:#FFB48F}
+  .hero h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.03em;margin:8px 0 12px}
+  .hero p{font-size:15px;color:rgba(255,255,255,.82)}
+  .blk{margin:14px;background:#fff;border-radius:24px;padding:28px 20px;border:1px solid var(--line)}
+  .no{font-size:13px;font-weight:800;color:var(--orange)}
+  h2{font-size:24px;font-weight:900;line-height:1.3;margin:6px 0 16px;letter-spacing:-.03em}
+  .fine{font-size:12.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+  .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .g label{font-size:14px;font-weight:800;display:block}
+  .in{display:flex;align-items:center;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);padding-right:12px}
+  .in:focus-within{border-color:var(--green);background:#fff}
+  .in input{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 6px 0 12px;font:inherit;font-size:17px;font-weight:700;outline:none}
+  .in span{font-size:14px;color:var(--sub);font-weight:700}
+  .res{margin-top:18px;background:var(--orange-soft);border-radius:18px;padding:18px;text-align:center}
+  .res .t{font-size:14px;font-weight:700;color:#8A3B17}
+  .res .d{font-size:32px;font-weight:900;color:var(--orange);line-height:1.25}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ba div{background:var(--paper);border-radius:14px;padding:12px;text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+  .ba b{display:block;font-size:19px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:13px;color:var(--sub)}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  td b{color:var(--green)}
+  .ck{list-style:none;display:grid;gap:4px}
+  .ck label{display:flex;gap:12px;padding:10px 0;cursor:pointer}
+  .ck input{flex:none;width:24px;height:24px;accent-color:var(--green)}
+  .ck b{display:block;font-size:16px}
+  .ck span span{font-size:13.5px;color:var(--sub)}
+  .ck input:checked + span{opacity:.5}
+  .cnt{font-size:14px;font-weight:800;color:var(--green);background:var(--mint);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .help a.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:16px;background:var(--paper);margin-top:10px}
+  .help b{display:block;font-size:16px}
+  .help span{font-size:13.5px;color:var(--sub)}
+  .help .c{flex:none;color:var(--orange);font-weight:900;font-size:15px}
+  .cta{margin:14px;border-radius:24px;padding:28px 20px;background:var(--green);color:#fff}
+  .cta p{font-size:14.5px;color:rgba(255,255,255,.82);margin-bottom:18px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns a{height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;background:#fff;color:var(--green)}
+  .btns a.o{background:var(--orange);color:#fff}
+  footer{padding:20px 24px 36px;font-size:12px;color:var(--sub);line-height:1.75}
+  footer b{color:var(--ink)}
+  details.more{margin-top:16px}
+  .more summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--green);padding:12px 14px;background:var(--mint);border-radius:12px}
+  .more[open] summary{margin-bottom:16px}
+  .more.big{margin-top:0}
+  .more hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .in input::placeholder{font-size:14px;font-weight:500;color:#9AA39E}
+  .in select{flex:1;width:100%;min-width:0;height:50px;border:0;background:none;padding:0 0 0 10px;font:inherit;font-size:15px;font-weight:700;outline:none;color:inherit}
+  .w{grid-column:1/-1}
+  .ver{margin-top:14px;border-radius:14px;padding:14px;font-size:14.5px;font-weight:600;background:var(--mint);color:var(--green)}
+  .ver.hot{background:var(--orange-soft);color:#8A3B17}
+  .ver b{display:block;font-size:17px}
+  .ver + .ver{margin-top:10px}
+  .toc a{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:700}
+  .toc a i{font-style:normal;color:var(--orange);font-weight:900;width:18px}
+  h3{font-size:16.5px;font-weight:900;margin:22px 0 8px;color:var(--green)}
+  ol.st{list-style:none;counter-reset:s;display:grid;gap:12px}
+  ol.st li{counter-increment:s;position:relative;padding-left:36px;font-size:15px}
+  ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+  .go{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--mint);margin-top:8px}
+  .go b{display:block;font-size:15.5px}.go small{font-size:13px;color:var(--sub)}.go em{flex:none;font-style:normal;color:var(--orange);font-weight:900}
+  .stop{margin-top:18px;border-radius:14px;padding:14px 16px;background:var(--orange-soft);color:#8A3B17;font-size:14.5px}
+  .stop b{display:block;font-size:15.5px;margin-bottom:4px}
+  .say{position:relative;margin-top:10px;border-radius:14px;padding:14px 16px 46px;background:var(--paper);font-size:14.5px}
+  .say b{display:block;color:var(--green);margin-bottom:2px}
+  .say button{position:absolute;right:10px;bottom:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;font-weight:800;color:var(--green);cursor:pointer}
+  .blk{scroll-margin-top:60px}
+  .lead{font-size:15px;color:var(--sub);margin:-6px 0 14px}
+  tr.sum td{font-weight:900;color:var(--orange);font-size:16px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top">
+  <a class="brand" href="../../">내집멘토부동산<small>무료자료</small></a>
+  <a class="tel" href="tel:01029778542">전화</a>
+</div>
+<div class="hero">
+  <div class="k">2026년 12월 29일 기준 · 집이 한 채인 분</div>
+  <h1>우리 집 팔면<br/>세금 나올까?</h1>
+  <p>세금이 있는지 확인하는 것부터 챙길 영수증, 세무사에게 보낼 질문까지 9단계로 정리했어요.</p>
+</div>
+<section class="blk toc">
+  <div class="no">한눈에 보기</div>
+  <h2>필요한 곳부터 보세요</h2>
+  <a href="#s1"><i>1</i>팔 때 세금 있는지 보기</a><a href="#s2"><i>2</i>정말 한 채인지 세기</a><a href="#s3"><i>3</i>살 때 규제지역이었는지 찾기</a><a href="#s4"><i>4</i>집을 갈아탄다면 기한 보기</a><a href="#s5"><i>5</i>세금 줄여주는 영수증 찾기</a><a href="#s6"><i>6</i>갖고 있을 때 내는 세금 보기</a><a href="#s7"><i>7</i>12억 넘는 집이라면</a><a href="#s8"><i>8</i>그대로 보내는 질문과 문구</a><a href="#s9"><i>9</i>마지막 점검</a>
+</section>
+<section class="blk" id="s1">
+<div class="no">1단계 · 팔 때 세금 있는지 보기</div>
+<h2>몇 가지만 넣으면<br/>바로 알려드려요</h2>
+<p class="lead">집이 한 채일 때, 팔면서 내는 세금(양도세)이 있는지 봐요. 처음 숫자는 예시예요.</p>
+<div class="g">
+<label>산 날 (잔금 낸 날)<div class="in" style="padding-right:4px"><input id="buy" type="date" value="2021-05-20" style="font-size:14.5px;padding-right:0"/></div></label>
+<label>팔 날 (잔금 받을 날)<div class="in" style="padding-right:4px"><input id="sell" type="date" value="2027-04-30" style="font-size:14.5px;padding-right:0"/></div></label>
+<label class="w">집이 있는 곳<div class="in"><select id="area"></select></div></label>
+<label>실제로 산 기간<div class="in"><input id="live" type="number" inputmode="decimal" min="0" step="0.5" value="1"/><span>년</span></div></label>
+<label>팔 값<div class="in"><input id="price" type="number" inputmode="decimal" min="0" step="0.1" value="4"/><span>억</span></div></label>
+</div>
+<div class="res" aria-live="polite"><div class="t">우리 집은</div><div class="d" id="ans" style="font-size:26px"></div></div>
+<table style="margin-top:12px"><tbody id="why"></tbody></table>
+<div id="tip"></div>
+<p class="fine">가족 모두 합쳐 집이 한 채인 경우만 보는 간단 확인이에요. 계약한 날, 물려받은 집, 함께 산 집, 이사 사정에 따라 결과가 달라질 수 있어요. 넣은 내용은 저장하거나 보내지 않아요.</p>
+</section>
+<section class="blk" id="s2">
+<div class="no">2단계 · 정말 한 채인지 세기</div>
+<h2>우리 가족 집,<br/>정말 한 채일까요?</h2>
+<p class="lead">세금은 나 혼자가 아니라 같이 사는 가족의 집을 모두 합쳐서 세요. 여기서 가장 많이 틀려요.</p><table><thead><tr><th>이런 게 있다면</th><th>이렇게 보세요</th></tr></thead><tbody><tr><td><b>배우자 이름의 집</b></td><td>주소를 따로 두어도 합쳐서 세요.</td></tr><tr><td><b>같이 사는 부모·자녀의 집</b></td><td>한 가족으로 보면 합쳐요. 30세가 안 된 자녀는 따로 살아도 합칠 수 있어요.</td></tr><tr><td><b>아파트 분양권</b></td><td>2021년부터 산 분양권은 집 수에 들어가요.</td></tr><tr><td><b>사람이 사는 오피스텔</b></td><td>서류가 사무실이어도 실제로 집처럼 쓰면 집으로 볼 수 있어요.</td></tr><tr><td><b>시골집, 물려받은 집</b></td><td>빼주는 경우가 있지만 조건이 있어요. 팔기 전에 물어보세요.</td></tr><tr><td><b>부모님과 집을 합쳤어요</b></td><td>한동안 봐주는 기간이 있어요. 합친 날짜를 적어두고 물어보세요.</td></tr></tbody></table><h3>이렇게 확인하세요</h3><ol class="st"><li>가족 모두의 <b>재산세 고지서</b>를 모아보세요. 집마다 따로 나와요.</li><li><b>위택스</b>에 각자 들어가 재산세 낸 기록을 보세요.</li><li>오래된 시골집, 지분만 가진 집은 <b>등기부</b>를 떼서 이름을 확인하세요.</li></ol><a class="go" href="https://www.wetax.go.kr/" target="_blank" rel="noopener"><span><b>위택스</b><small>재산세 낸 기록 보기</small></span><em>열기</em></a><a class="go" href="https://www.iros.go.kr/" target="_blank" rel="noopener"><span><b>인터넷등기소</b><small>집 주인 이름과 지분 보기</small></span><em>열기</em></a>
+</section>
+<section class="blk" id="s3">
+<div class="no">3단계 · 살 때 규제지역이었는지 찾기</div>
+<h2>평택·천안도<br/>규제지역이었어요</h2>
+<p class="lead">살 때 규제지역(조정대상지역)이었다면 2년 이상 살아야 세금이 없어요. <b>지금이 아니라 산 날</b>이 기준이에요.</p><table><thead><tr><th>집이 있는 곳</th><th>규제지역이었던 때</th></tr></thead><tbody><tr><td><b>평택</b></td><td>2020.6.19 ~ 2022.9.25</td></tr><tr><td><b>안성 (일부 면 빼고)</b></td><td>2020.6.19 ~ 2022.9.25</td></tr><tr><td><b>천안 (일부 읍·면 빼고)</b></td><td>2020.12.18 ~ 2022.9.25</td></tr><tr><td><b>오산</b></td><td>2020.6.19 ~ 2022.11.13</td></tr><tr><td><b>아산</b></td><td>지정된 기록을 찾지 못했어요</td></tr><tr><td><b>수원 영통·장안</b></td><td>2020.2.21 ~ 2022.11.13<br/>2025.10.16 ~ 지금</td></tr><tr><td><b>수원 팔달</b></td><td>2018.12.31 ~ 2022.11.13<br/>2025.10.16 ~ 지금</td></tr><tr><td><b>수원 권선</b></td><td>2020.2.21 ~ 2022.11.13</td></tr><tr><td><b>용인 수지</b></td><td>2018.12.31 ~ 2022.11.13<br/>2025.10.16 ~ 지금</td></tr><tr><td><b>용인 기흥</b></td><td>2018.12.31 ~ 2022.11.13<br/>2026.7.1 ~ 지금</td></tr><tr><td><b>용인 처인 (일부 빼고)</b></td><td>2020.6.19 ~ 2022.11.13</td></tr><tr><td><b>화성 동탄</b></td><td>2020.6.19 ~ 2022.11.13<br/>2026.7.1 ~ 지금<br/>(동탄2는 2020년 전에도 지정)</td></tr></tbody></table><p class="fine">2026년 12월 29일에 찾아본 날짜예요. 광교처럼 택지만 먼저 지정된 곳도 있어요. 경계 날짜에 샀거나 읍·면이라면 국토교통부 고시로 다시 확인하세요.</p><div class="stop"><b>계약은 지정 전, 잔금은 지정 뒤였다면</b>지정 발표 전에 계약하고 계약금을 냈고, 그때 가족 모두 집이 없었다면 2년을 안 살았어도 괜찮은 경우가 있어요. <b>계약서와 계약금 보낸 기록</b>을 꼭 찾아두세요.</div><a class="go" href="https://www.molit.go.kr/" target="_blank" rel="noopener"><span><b>국토교통부</b><small>‘조정대상지역’으로 검색해 고시 보기</small></span><em>열기</em></a>
+</section>
+<section class="blk" id="s4">
+<div class="no">4단계 · 집을 갈아탄다면 기한 보기</div>
+<h2>새 집을 먼저 샀다면<br/>날짜 싸움이에요</h2>
+<p class="lead">살던 집을 팔기 전에 새 집을 샀다면 잠깐 두 채예요. 기한 안에 옛집을 팔면 한 채로 봐줘요.</p><ol class="st"><li>옛집을 사고 <b>1년이 지난 뒤</b> 새 집을 샀나요?</li><li>옛집이 2년 갖고 있기(필요하면 2년 살기)를 채웠나요?</li><li>새 집을 산 날부터 <b>아래 기한 안에</b> 옛집을 파나요?</li></ol><h3>기한은 이렇게 달라요</h3><table><thead><tr><th>경우</th><th>옛집 팔 기한</th></tr></thead><tbody><tr><td><b>보통</b></td><td>새 집 산 날부터 3년</td></tr><tr><td><b>옛집도 새 집도 규제지역이고, 2026년 8월 4일 뒤에 새 집을 샀어요</b></td><td><b>2년</b> (2026년 10월부터 바뀜)</td></tr><tr><td><b>8월 3일까지 새 집을 계약하고 계약금을 냈어요</b></td><td>3년</td></tr><tr><td><b>새 집을 산 뒤에 규제지역이 됐어요</b></td><td>3년</td></tr></tbody></table><div class="stop"><b>기한 마지막 달에 팔려고 하면 늦어요</b>하루만 넘겨도 세금이 크게 나올 수 있어요. 기한 6개월 전에는 집을 내놓고, 계약한 날이 아니라 <b>잔금 날</b>이 기한 안에 들어오게 하세요.</div>
+</section>
+<section class="blk" id="s5">
+<div class="no">5단계 · 세금 줄여주는 영수증 찾기</div>
+<h2>버리지 마세요,<br/>이 영수증</h2>
+<p class="lead">집값이 12억을 넘거나 2년을 못 채웠다면 이 영수증이 세금을 줄여줘요. 한 채여도 모아두면 든든해요.</p><table><thead><tr><th>빼주는 돈</th><th>보통 안 빼주는 돈</th></tr></thead><tbody><tr><td><b>취득세, 등기 비용</b></td><td>도배, 장판</td></tr><tr><td><b>살 때·팔 때 중개보수</b></td><td>페인트, 조명</td></tr><tr><td><b>발코니 확장</b></td><td>싱크대만 바꾼 돈</td></tr><tr><td><b>창틀(샷시) 교체</b></td><td>고장 난 곳 고친 돈</td></tr><tr><td><b>보일러 교체</b></td><td>대출 이자</td></tr></tbody></table><h3>영수증을 잃어버렸다면</h3><ol class="st"><li><b>취득세</b>: 위택스나 시청에서 낸 기록을 다시 받을 수 있어요.</li><li><b>중개보수</b>: 계좌이체 기록을 찾고, 중개사무소에 현금영수증을 물어보세요.</li><li><b>공사비</b>: 업체 이름이 나온 이체 기록, 견적서, 공사 전후 사진을 같이 모으세요.</li></ol><div class="stop"><b>이런 권유는 거절하세요</b>계약서에 실제와 다른 값을 쓰자는 말이요. 사는 사람도 파는 사람도 벌금을 낼 수 있고, 받을 수 있던 세금 혜택까지 잃을 수 있어요.</div>
+</section>
+<section class="blk" id="s6">
+<div class="no">6단계 · 갖고 있을 때 내는 세금 보기</div>
+<h2>6월 1일의 주인이<br/>그해 세금을 내요</h2>
+<p class="lead">집을 갖고만 있어도 내는 세금은 두 가지예요. 대부분의 한 채는 재산세만 내요.</p><table><thead><tr><th>세금</th><th>누가 내나요</th></tr></thead><tbody><tr><td><b>재산세</b></td><td>집이 있으면 모두 내요. 7월과 9월에 나눠 나와요.</td></tr><tr><td><b>종부세</b></td><td>한 채면 공시가격이 14억을 넘을 때만 내요. (2027년부터, 2026년은 12억)</td></tr></tbody></table><p class="fine">공시가격은 나라가 정한 집값이에요. 실제로 사고파는 값과 달라요. 부부가 함께 가진 집은 계산 방법이 따로 있어요.</p><a class="go" href="https://www.realtyprice.kr/" target="_blank" rel="noopener"><span><b>부동산공시가격 알리미</b><small>우리 집 공시가격 찾기</small></span><em>열기</em></a><h3>집을 팔거나 살 거라면 6월 1일을 보세요</h3><table><thead><tr><th>잔금 날</th><th>그해 재산세는</th></tr></thead><tbody><tr><td><b>5월 31일까지</b></td><td>사는 사람이 내요</td></tr><tr><td><b>6월 1일</b></td><td>사는 사람이 내요</td></tr><tr><td><b>6월 2일부터</b></td><td>파는 사람이 내요</td></tr></tbody></table><p class="fine">잔금보다 등기를 먼저 넘기면 등기한 날로 봐요. 잔금 날을 정할 때 서로 이야기해 두면 다툼이 없어요.</p>
+</section>
+<section class="blk" id="s7">
+<div class="no">7단계 · 12억 넘는 집이라면</div>
+<h2>얼마나 살았는지가<br/>세금을 바꿔요</h2>
+<p class="lead">12억 넘게 팔아도 전부에 세금이 붙지 않아요. 넘는 만큼만 계산하고, 거기서 또 깎아줘요. 그 <b>깎아주는 비율</b>이 바뀌어요.</p><table><thead><tr><th>10년 가진 집</th><th>2027년</th><th>2028년</th><th>2029년부터</th></tr></thead><tbody><tr><td><b>10년 살았어요</b></td><td>80%</td><td>80%</td><td>80%</td></tr><tr><td><b>4년 살았어요</b></td><td>56%</td><td>44%</td><td>32%</td></tr><tr><td><b>2년 살았어요</b></td><td>48%</td><td>32%</td><td>16%</td></tr></tbody></table><p class="fine">번 돈(12억 넘는 부분)에서 빼주는 비율이에요. 높을수록 세금이 적어요. 빼주는 금액에도 한도가 생겨요 (2028년 20억, 2029년부터 10억).</p><h3>내 경우에는</h3><ol class="st"><li><b>오래 살았다면</b> 서두를 이유가 적어요. 10년 넘게 살고 30억 이하로 팔면, 2027년부터 기본으로 빼주는 돈도 250만원에서 2,500만원으로 늘어요.</li><li><b>사 놓고 거의 안 살았다면</b> 2027년, 2028년, 2029년에 팔 때 세금을 각각 계산해 보세요.</li><li><b>학교, 직장, 병</b> 때문에 못 살았다면 산 것으로 봐주는 경우가 있어요. 재학증명서, 재직증명서, 진단서를 모아두세요.</li></ol><div class="stop"><b>주소만 옮겨두면 안 돼요</b>실제로 살았는지를 봐요. 관리비, 전기·가스 사용량, 카드 쓴 곳, 아이 학교로 확인할 수 있어요.</div>
+</section>
+<section class="blk" id="s8">
+<div class="no">8단계 · 그대로 보내는 질문과 문구</div>
+<h2>모르면 이렇게<br/>물어보세요</h2>
+<p class="lead">빈칸만 채워서 보내세요. 이렇게 물으면 답이 빨라요.</p><div class="say"><b>세무사에게 보낼 질문</b><span>안녕하세요. 집을 팔기 전에 양도세를 확인하고 싶습니다. ① 집 주소: ○○ ② 산 날(잔금일): ○○○○년 ○월 ○일, 산 값 ○억 ③ 실제 산 기간: ○○○○년 ○월부터 ○○○○년 ○월까지 ④ 팔 예정일: ○○○○년 ○월, 팔 값 ○억 ⑤ 같이 사는 가족의 집·분양권·오피스텔: ○채. 비과세가 되는지, 안 된다면 언제 팔아야 유리한지, 상담 비용은 얼마인지 알려주세요.</span><button type="button">복사</button></div><div class="say"><b>국세상담센터 126에 물을 말</b><span>살 때 조정대상지역이었던 집입니다. 1세대 1주택 비과세를 받으려면 제가 2년을 살아야 하는지, 지금까지 산 기간으로 되는지 확인하고 싶습니다.</span><button type="button">복사</button></div><div class="say"><b>부동산에 집 내놓을 때</b><span>양도세 때문에 잔금일이 ○○○○년 ○월 ○일 이후여야 합니다. 이 날짜를 맞출 수 있는 분으로 부탁드립니다.</span><button type="button">복사</button></div><h3>계약서에 넣을 문구</h3><div class="say"><b>잔금 날을 지켜야 할 때</b><span>잔금일은 ○○○○년 ○월 ○일로 하며, 매도인과 매수인이 서면으로 합의한 경우에만 변경할 수 있다.</span><button type="button">복사</button></div><div class="say"><b>재산세를 미리 정할 때</b><span>○○○○년도 재산세는 과세기준일(6월 1일) 현재 소유자가 부담한다.</span><button type="button">복사</button></div><p class="fine">예시 문구예요. 상황에 따라 고쳐 써야 하니 계약 전에 공인중개사나 세무사에게 보여주세요.</p><a class="go" href="tel:126"><span><b>국세상담센터 126</b><small>국세청 세금 상담 전화</small></span><em>전화</em></a><a class="go" href="https://www.hometax.go.kr/" target="_blank" rel="noopener"><span><b>홈택스</b><small>‘양도소득세 모의계산’으로 미리 계산하기</small></span><em>열기</em></a>
+</section>
+<section class="blk" id="s9">
+<div class="no">9단계 · 마지막 점검</div>
+<h2>끝낸 것에<br/>체크하세요</h2>
+<ul class="ck" id="ck"><li><label><input type="checkbox"/><span><b>가족 모두의 집과 분양권을 세어봤어요</b><span>재산세 고지서로 확인</span></span></label></li><li><label><input type="checkbox"/><span><b>산 날과 팔 날을 적었어요</b><span>둘 다 잔금 날 기준, 2년이 넘는지</span></span></label></li><li><label><input type="checkbox"/><span><b>살 때 규제지역이었는지 찾았어요</b><span>맞다면 2년 살았는지</span></span></label></li><li><label><input type="checkbox"/><span><b>실제로 살았다는 자료를 모았어요</b><span>주민등록초본, 관리비</span></span></label></li><li><label><input type="checkbox"/><span><b>영수증을 한곳에 모았어요</b><span>취득세, 중개보수, 샷시, 확장</span></span></label></li><li><label><input type="checkbox"/><span><b>갈아타는 집이면 기한을 달력에 적었어요</b><span>6개월 전 알림까지</span></span></label></li><li><label><input type="checkbox"/><span><b>계약하기 전에 세무사나 126에 물어봤어요</b><span>계약한 뒤에는 바꾸기 어려워요</span></span></label></li><li><label><input type="checkbox"/><span><b>세금이 있다면 신고 날짜를 적었어요</b><span>잔금 받은 달의 마지막 날부터 2개월 안</span></span></label></li></ul><div id="fin" aria-live="polite"></div><h3>같이 보면 좋은 자료</h3><a class="go" href="../dsr-check/"><span><b>쉬운 대출 계산기</b><small>새 집 살 때 빌려도 괜찮은 금액인지</small></span><em>보기</em></a><a class="go" href="../quick-sale-check/"><span><b>급매 10단계 확인표</b><small>싸게 나온 집, 사도 되는지</small></span><em>보기</em></a>
+</section>
+<section class="cta">
+  <h2>팔지, 갈아탈지<br/>고민되시나요?</h2>
+  <p>평택·아산·천안·안성 등 경기남부·충남에서 집을 팔거나 옮길 계획이라면 내집멘토부동산에 먼저 물어보세요.</p>
+  <div class="btns"><a class="o" href="tel:01029778542">전화 상담</a><a href="sms:01029778542">문자 상담</a></div>
+</section>
+<footer>
+  <b>내집멘토부동산</b> · 대표공인중개사 최다연<br/>
+  중개사무소 등록번호 44200-2026-00072<br/>
+  충청남도 아산시 둔포면 아산밸리중앙로 58-5, 1층 · <a href="tel:01029778542">010-2977-8542</a><br/><br/>
+  ※ 2026년 12월 29일 확인 기준의 일반 정보이며 세무 상담이 아닙니다. 팔기 전에 세무사나 국세상담센터(126)에 확인하세요.<br/>
+  ※ 2026년 12월 22일 공포된 개정 세법을 쉽게 풀어 썼어요. 자세한 시행 규칙은 바뀔 수 있으니 국가법령정보센터에서 다시 확인하세요.
+</footer>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id), NOW = '9999-12-31';
+const A = [['평택',[['2020-06-19','2022-09-26']]],['안성',[['2020-06-19','2022-09-26']],1],['천안',[['2020-12-18','2022-09-26']],1],['아산',[]],['오산',[['2020-06-19','2022-11-14']]],['수원 영통·장안',[['2020-02-21','2022-11-14'],['2025-10-16',NOW]]],['수원 팔달',[['2018-12-31','2022-11-14'],['2025-10-16',NOW]]],['수원 권선',[['2020-02-21','2022-11-14']]],['용인 수지',[['2018-12-31','2022-11-14'],['2025-10-16',NOW]]],['용인 기흥',[['2018-12-31','2022-11-14'],['2026-07-01',NOW]]],['용인 처인',[['2020-06-19','2022-11-14']],1],['화성 동탄',[['2020-06-19','2022-11-14'],['2026-07-01',NOW]],2],['그 밖의 지역',null]];
+$('area').innerHTML = A.map((a, i) => `<option value="${i}">${a[0]}</option>`).join('');
+const plus = (s, y) => { const p = s.split('-').map(Number), d = new Date(p[0] + y, p[1] - 1, p[2]); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const ko = s => { const p = s.split('-').map(Number); return `${p[0]}년 ${p[1]}월 ${p[2]}일`; };
+const run = () => {
+  const buy = $('buy').value, sell = $('sell').value, a = A[$('area').value], live = Number($('live').value), price = Number($('price').value);
+  if (!buy || !sell || !(price > 0) || !(live >= 0) || $('live').value === '' || sell <= buy) { $('ans').textContent = '날짜와 숫자를 확인해 주세요'; $('why').innerHTML = ''; $('tip').innerHTML = ''; return; }
+  const two = plus(buy, 2), hold = sell >= two;
+  let reg = a[1] === null ? null : a[1].some(r => buy >= r[0] && buy < r[1]);
+  if (buy < '2017-08-03') reg = false;
+  else if (a[2] === 2 && buy < '2020-06-19') reg = null;
+  const liveOk = live >= 2 || reg === false, over = price > 12;
+  const row = (k, v) => `<tr><td><b>${k}</b></td><td>${v}</td></tr>`;
+  $('why').innerHTML = row('2년 갖고 있기', hold ? '채웠어요' : `아직이에요. ${ko(two)}부터 채워져요`)
+    + row('살 때 규제지역', reg === null ? '직접 확인이 필요해요 (3단계)' : reg ? '맞아요. 2년 살기도 필요해요' + (a[2] === 1 ? ' (일부 읍·면은 빠져요)' : '') : '아니었어요')
+    + row('2년 살기', reg === false ? '안 살았어도 괜찮아요' : live >= 2 ? '채웠어요' : reg ? '아직 못 채웠어요' : '규제지역이었다면 모자라요')
+    + row('12억 이하', over ? `넘어요. 번 돈의 약 ${Math.round((price - 12) / price * 100)}%에만 세금을 계산해요` : '맞아요');
+  let t, tip;
+  if (!hold) { t = '세금이 나올 수 있어요'; tip = ['hot', '팔 날을 늦출 수 있나요?', `잔금 날을 ${ko(two)} 뒤로 잡을 수 있는지 먼저 보세요. 2년이 안 되면 세금이 훨씬 커요.`]; }
+  else if (reg && !liveOk) { t = '세금이 나올 수 있어요'; tip = ['hot', '2년 살기가 모자라요', '들어가 살아서 채울 수 있는지, 봐주는 경우인지 3단계를 보고 팔기 전에 상담하세요.']; }
+  else if (reg === null && !liveOk) { t = '한 가지만 더 확인하세요'; tip = ['hot', '살 때 규제지역이었나요?', '아니었다면 2년만 갖고 있어도 돼요. 맞았다면 2년 살기도 필요해요.']; }
+  else if (over) { t = '12억 넘는 만큼만 내요'; tip = ['hot', '파는 해에 따라 달라져요', '실제로 산 기간이 짧을수록 2028년부터 불리해질 수 있어요. 7단계를 보세요.']; }
+  else { t = '세금이 없을 가능성이 커요'; tip = ['', '집이 정말 한 채인지만 더 보세요', '가족의 집, 분양권, 오피스텔까지 합쳐서 한 채여야 해요. 2단계에서 확인하세요.']; }
+  $('ans').textContent = t; $('tip').innerHTML = `<div class="ver ${tip[0]}"><b>${tip[1]}</b>${tip[2]}</div>`;
+};
+['buy', 'sell', 'area', 'live', 'price'].forEach(i => $(i).addEventListener('input', run)); run();
+const boxes = [...document.querySelectorAll('#ck input')], KEY = 'house-tax-check';
+let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+boxes.forEach((x, i) => x.checked = !!saved[i]);
+const judge = () => { const r = boxes.filter(x => !x.checked).length; $('fin').innerHTML = r ? `<div class="ver hot"><b>${r}개 남았어요</b>계약서를 쓰기 전에 끝내세요.</div>` : '<div class="ver"><b>준비가 끝났어요</b>모은 자료는 집을 팔고 5년은 보관하세요.</div>'; };
+boxes.forEach(x => x.addEventListener('change', () => { judge(); try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {} })); judge();
+document.querySelectorAll('.say button').forEach(b => b.addEventListener('click', async () => {
+  const s = b.previousElementSibling;
+  try { await navigator.clipboard.writeText(s.textContent); b.textContent = '복사됐어요'; } catch (e) { getSelection().selectAllChildren(s); b.textContent = '길게 눌러 복사'; }
+  setTimeout(() => b.textContent = '복사', 1800);
+}));
+})();
+</script>
+</body>
+</html>
