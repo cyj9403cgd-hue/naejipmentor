@@ -168,6 +168,33 @@
   .fab .go{background:var(--orange);color:#fff}
   .pr .l.s,.pr .l.s b{display:block}
   .pr .l.s b{font-size:21px;white-space:nowrap}
+  .pt{width:100%;border-collapse:collapse;margin-top:16px;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}
+  .pt th,.pt td{padding:12px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  .pt thead th{background:var(--green);color:#fff;font-weight:700}
+  .pt tbody th{font-weight:600;color:var(--sub);font-size:13.5px}
+  .pt td{font-weight:700}.pt .low td,.pt .low th{background:#FFF3C9;color:var(--ink)}
+  .pt .ex td,.pt .ex th{border:0;color:var(--sub);font-size:13px;font-weight:600}
+  .ci{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .ci label{font-size:13.5px;font-weight:700}
+  .ci select{display:block;width:100%;margin-top:6px;padding:13px 12px;font:700 17px "Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px}
+  .co{margin-top:14px;padding:18px 12px;border-radius:14px;background:var(--orange-soft);text-align:center}
+  .co span{display:block;font-size:14px;font-weight:700}.co b{display:block;font-size:30px;line-height:1.3;color:var(--orange)}.co small{font-size:13px;color:var(--sub)}
+  .cr{margin-top:10px;background:#fff;border-radius:14px;padding:4px 16px}
+  .cr div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}.cr div:last-child{border:0}
+  .cr dt{color:var(--sub)}.cr dd{font-weight:800}
+  .jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 12px}
+  .jump a{text-align:center;background:var(--green);color:#fff;font-weight:800;font-size:14px;border-radius:12px;padding:11px 4px}
+  section[id]{scroll-margin-top:56px}
+  .ah{font-size:16px;font-weight:900;margin:18px 0 8px;color:var(--green2)} .ah.bad{color:var(--orange)}
+  .an{list-style:none;display:grid;gap:8px}
+  .an li{background:var(--mint);border-radius:14px;padding:13px 15px} .an.bad li{background:var(--orange-soft)}
+  .an b{display:block;font-size:15.5px;font-weight:800} .an span{display:block;font-size:14px;color:var(--sub);margin-top:3px}
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .fit>div{border:1.5px solid var(--green2);border-radius:14px;padding:13px 12px} .fit>.no2{border-color:var(--orange)}
+  .fit b{display:block;font-size:14.5px;font-weight:900;color:var(--green2);margin-bottom:6px} .fit .no2 b{color:var(--orange)}
+  .fit p{font-size:13.5px;margin-top:5px}
+  .ask{background:var(--mint);border-radius:14px;padding:15px;margin-top:14px} .ask b{font-size:15px;font-weight:900;color:var(--green)}
+  .ask p{font-size:14.5px;margin-top:8px} .fine a{text-decoration:underline;font-weight:700}
 </style>
 </head>
 <body>
@@ -194,6 +221,7 @@
   <div><b class="num">500만원</b><span>계약할 때</span></div>
   <div><b class="num">28년 10월</b><span>입주 예정</span></div>
 </div>
+<nav class="jump"><a href="#table">층별 가격표</a><a href="#calc">계약금 계산</a><a href="#view">아파트 분석</a></nav>
 <div class="tags">
   <span>분양가상한제</span><span>공공분양</span><span>집이 있어도 가능</span><span>소득 기준 없음</span><span>모두 30평대</span>
 </div>
@@ -202,33 +230,98 @@
   <div class="no"><i>1</i>가격</div>
   <h2>전용 74㎡는<br/><em>모두 4억원대</em>예요</h2>
   <div class="pc">
-    <div class="pr"><div class="l s">74A · 약 30평<b class="num">4억 5,174만~4억 7,552만</b></div></div>
-    <div class="pr"><div class="l s">74B · 약 30평<b class="num">4억 5,253만~4억 7,635만</b></div></div>
-    <div class="pr"><div class="l s">84A · 약 34평<b class="num">5억 2,290만~5억 3,908만</b></div></div>
+    <div class="pr"><div class="l s">74A · 약 30평<b class="num">4억 4,698만~4억 7,552만</b></div></div>
+    <div class="pr"><div class="l s">74B · 약 30평<b class="num">4억 4,776만~4억 7,635만</b></div></div>
+    <div class="pr"><div class="l s">84A·84B · 약 34평<b class="num">5억 673만~5억 3,908만</b></div></div>
   </div>
-  <div class="gap"><b class="num">확장비는 따로</b><span>발코니 확장비 약 648만~708만원을 더해서 생각하세요</span></div>
-  <p class="fine">2026년 11월 11일 추가 모집공고 기준이에요. 층과 타입에 따라 금액이 다르고, 남은 세대는 계속 바뀌어요. 모든 세대가 발코니를 넓힌 형태라 확장비는 꼭 들어가요.</p>
+  <div class="gap"><b class="num">확장비는 따로</b><span>발코니 확장비 약 648만~788만원을 더해서 생각하세요</span></div>
+  <p class="fine">2026년 모집공고 기준이에요. 층과 타입에 따라 금액이 다르고, 남은 세대는 계속 바뀌어요. 모든 세대가 발코니를 넓힌 형태라 확장비는 꼭 들어가요.</p>
 </section>
 
-<section class="blk">
-  <div class="no"><i>2</i>비교</div>
-  <h2>고덕의 다른 새 아파트와<br/><em>최고 분양가</em> 비교</h2>
-  <div class="pc">
-    <div class="pr now"><div class="l">고덕신도시 아테라<b class="num">5억 3,908만</b></div><div class="bar"><i style="width:91.8%"></i></div></div>
-    <div class="pr"><div class="l">수자인풍경채 1단지<b class="num">5억 6,710만</b></div><div class="bar"><i style="width:96.6%"></i></div></div>
-    <div class="pr"><div class="l">우미 린 프레스티지<b class="num">5억 8,730만</b></div><div class="bar"><i style="width:100%"></i></div></div>
+<section class="blk" id="table">
+  <div class="no"><i>2</i>층별 전체 가격표</div>
+  <h2>같은 집도 층에 따라<br/><em>최대 약 3,200만원</em> 달라요</h2>
+  <table class="pt num">
+    <thead><tr><th>층</th><th>74A</th><th>74B</th><th>84A·84B</th></tr></thead>
+    <tbody>
+      <tr class="low"><th>1층</th><td>4억 4,698만</td><td>4억 4,776만</td><td>5억 673만</td></tr>
+      <tr><th>2층</th><td>4억 5,174만</td><td>4억 5,253만</td><td>5억 1,212만</td></tr>
+      <tr><th>3층</th><td>4억 6,125만</td><td>4억 6,205만</td><td>5억 2,290만</td></tr>
+      <tr><th>4층</th><td>4억 7,076만</td><td>4억 7,158만</td><td>5억 3,368만</td></tr>
+      <tr><th>5층 이상</th><td>4억 7,552만</td><td>4억 7,635만</td><td>5억 3,908만</td></tr>
+      <tr class="ex"><th>확장비</th><td>647.7만</td><td>663.6만</td><td>A 707.6만<br/>B 717만</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">84C는 26층 3세대뿐이고 5억 4,150만원, 확장비 788만원이에요. 4억 4천만원대는 74㎡ 1층이고 처음부터 6세대뿐이었어요. 남은 집은 계속 바뀌니 먼저 물어보세요.</p>
+</section>
+
+<section class="blk" id="calc">
+  <div class="no"><i>3</i>내 계약금 계산</div>
+  <h2>타입과 층만 고르면<br/><em>낼 돈</em>이 바로 나와요</h2>
+  <div class="ci">
+    <label>타입<select id="cT"><option>74A</option><option>74B</option><option>84A</option><option>84B</option><option>84C</option></select></label>
+    <label>층<select id="cF"></select></label>
   </div>
-  <p class="fine">각 단지의 2026년 모집공고에 나온 전용 84A 최고 분양가예요. 확장비와 옵션은 빠진 값이고, 위치·층·마감·계약 조건은 서로 달라요.</p>
+  <div class="co"><span>계약할 때 낼 돈</span><b class="num" id="c1"></b><small id="c1s"></small></div>
+  <dl class="cr num">
+    <div><dt>분양가</dt><dd id="c0"></dd></div>
+    <div><dt>계약금 5%</dt><dd id="c2"></dd></div>
+    <div><dt>30일 안에 낼 돈</dt><dd id="c3"></dd></div>
+    <div><dt>발코니 확장비</dt><dd id="c4"></dd></div>
+    <div><dt>분양가 + 확장비</dt><dd id="c5"></dd></div>
+  </dl>
+  <p class="fine">계약금 5%, 1차 500만원 조건으로 계산한 값이에요. 옵션과 취득세는 빠져 있어요. 천원 단위까지만 보여드려요.</p>
+</section>
+
+<section class="blk" id="view">
+  <div class="no"><i>4</i>아파트 분석</div>
+  <h2>그래서 이 집,<br/><em>나한테 맞을까요?</em></h2>
+  <h3 class="ah good">좋은 점</h3>
+  <ul class="an">
+    <li><b>같은 크기면 가격이 낮은 편이에요</b><span>전용 84A 최고 분양가가 비교한 고덕 새 아파트 7곳 중 가장 낮아요. 다음으로 낮은 곳보다 약 2,540만원 적어요.</span></li>
+    <li><b>입주가 가장 빨라요</b><span>7곳 가운데 가장 이른 2028년 10월 예정이에요.</span></li>
+    <li><b>주차는 한 집에 약 1.28대</b><span>지하에 808대예요. 차가 두 대인 집이 많으면 저녁에는 빠듯할 수 있어요.</span></li>
+    <li><b>층간소음을 줄이는 바닥재</b><span>가벼운 소리 1등급, 무거운 소리 2등급으로 인정받은 자재를 쓸 예정이에요. 다 지은 뒤 실제 결과는 다를 수 있어요.</span></li>
+  </ul>
+  <h3 class="ah bad">아쉬운 점</h3>
+  <ul class="an bad">
+    <li><b>바로 전세를 놓거나 팔기 어려워요</b><span>3년 직접 거주와 전매 제한이 있어요. 같은 고덕에도 거주 의무가 없는 단지가 있으니 비교해 보세요.</span></li>
+    <li><b>비슷한 때에 입주가 몰려요</b><span>비교한 7곳만 더해도 2028년 10월부터 2029년 6월까지 4,681세대예요. 살던 집을 팔거나 전세를 빼야 한다면 일정을 넉넉히 잡으세요.</span></li>
+    <li><b>아이가 학교를 옮길 수 있어요</b><span>초등학생은 고덕8초(가칭)에 먼저 다니다가 고덕14초(가칭)가 생기면 옮길 예정이에요.</span></li>
+    <li><b>입주 때 주변이 공사 중일 수 있어요</b><span>도로와 공원 일부는 입주한 뒤에 만들어질 수 있다고 공고문에 적혀 있어요.</span></li>
+  </ul>
+  <div class="fit">
+    <div><b>이런 분께 맞아요</b><p>3년 넘게 직접 살 분</p><p>2028년 말에 이사할 수 있는 분</p><p>5억 안팎으로 30평대 새 아파트를 찾는 분</p></div>
+    <div class="no2"><b>다시 생각해 보세요</b><p>전세를 놓고 싶은 분</p><p>3년 안에 팔고 싶은 분</p><p>지금 다 갖춰진 동네를 원하는 분</p></div>
+  </div>
+</section>
+
+<section class="blk" id="compare">
+  <div class="no"><i>5</i>비교</div>
+  <h2>고덕 새 아파트 7곳을<br/><em>한 표로</em> 비교했어요</h2>
+  <table class="pt num cmp">
+    <thead><tr><th>단지</th><th>84A 최고가</th><th>입주</th><th>직접 거주</th></tr></thead>
+    <tbody>
+      <tr class="low"><th>아테라</th><td>5억 3,908만</td><td>28.10</td><td>3년</td></tr>
+      <tr><th>엘리스트 A65</th><td>5억 6,452만</td><td>29.6</td><td>3년</td></tr>
+      <tr><th>수자인 1단지</th><td>5억 6,710만</td><td>29.1</td><td>3년</td></tr>
+      <tr><th>수자인 2단지</th><td>5억 6,710만</td><td>29.1</td><td>없음</td></tr>
+      <tr><th>수자인하우스디</th><td>5억 6,980만</td><td>29.2</td><td>없음</td></tr>
+      <tr><th>엘리스트 A12</th><td>5억 8,249만</td><td>29.6</td><td>3년</td></tr>
+      <tr><th>우미 린</th><td>5억 8,730만</td><td>28.12</td><td>3년</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">각 단지의 2026년 모집공고에 나온 전용 84A 가격이에요. 엘리스트 = 힐스테이트 고덕엘리스트, 수자인 = 수자인풍경채. 확장비와 옵션은 빠졌고 위치·층·마감·계약 조건은 서로 달라요. 1층만 보면 엘리스트 A65의 84B가 4억 9,464만원으로 아테라 84㎡ 1층(5억 673만원)보다 낮아요.</p>
 </section>
 
 <section class="blk dark">
-  <div class="no" style="color:#FFC24B"><i style="background:#FFC24B;color:var(--green)">3</i>계약 조건</div>
+  <div class="no" style="color:#FFC24B"><i style="background:#FFC24B;color:var(--green)">6</i>계약 조건</div>
   <h2>계약할 때 내는 돈은<br/><em>500만원</em>이에요</h2>
   <div class="choose">
     <div class="opt">
       <div class="h"><b>계약금</b><span>집값의 5%</span></div>
       <div class="big num">500만원</div>
-      <p>계약할 때 500만원을 내고, 나머지는 30일 안에 내요. 74㎡라면 나머지가 약 1,759만~1,882만원이에요. 확장비의 10%(약 65만~71만원)도 계약할 때 따로 내요.</p>
+      <p>계약할 때 500만원을 내고, 나머지는 30일 안에 내요. 74㎡라면 나머지가 약 1,735만~1,882만원이에요. 확장비의 10%(약 65만~79만원)도 계약할 때 따로 내요.</p>
     </div>
     <div class="opt">
       <div class="h"><b>중도금</b><span>집값의 60%</span></div>
@@ -244,7 +337,7 @@
 </section>
 
 <section class="blk">
-  <div class="no"><i>4</i>단지</div>
+  <div class="no"><i>7</i>단지</div>
   <h2>모든 집이 30평대<br/><em>630세대</em></h2>
   <div class="stats">
     <div><b class="num">6<small>개 동</small></b><span>총 630세대</span></div>
@@ -257,17 +350,19 @@
     <div><dt>입주</dt><dd>2028년 10월 예정</dd></div>
     <div><dt>시행</dt><dd>한국토지주택공사(LH) · 금호건설 컨소시엄</dd></div>
     <div><dt>시공</dt><dd>금호건설 · 우미건설 · 신동아건설 · 신흥디앤씨</dd></div>
+    <div><dt>주차</dt><dd>지하 808대 (한 집에 약 1.28대), 전기차 충전기 41대</dd></div>
+    <div><dt>난방</dt><dd>지역난방</dd></div>
     <div><dt>시설</dt><dd>스크린골프, 피트니스, 게스트하우스, 작은도서관, 다함께돌봄센터 (계획)</dd></div>
   </dl>
 </section>
 
 <section class="blk">
-  <div class="no"><i>5</i>주변</div>
+  <div class="no"><i>8</i>주변</div>
   <h2>지금 있는 것과<br/><em>앞으로 생길 것</em></h2>
   <div class="life">
     <div><span class="ic">🏭</span><p><b>삼성전자 평택캠퍼스</b><span>고덕신도시 안 일자리</span></p><span class="chip">운영 중</span></div>
     <div><span class="ic">🏫</span><p><b>초등학교</b><span>고덕8초(가칭)</span></p><span class="chip">28년 9월 예정</span></div>
-    <div><span class="ic">🎒</span><p><b>중학교</b><span>고덕6중(가칭)</span></p><span class="chip">29년 3월 예정</span></div>
+    <div><span class="ic">🎒</span><p><b>중학교</b><span>민세중·해창중·고덕9중(가칭) 등에서 배정</span></p><span class="chip">배정 확인</span></div>
     <div><span class="ic">🏛️</span><p><b>평택시청 새 청사</b><span>고덕신도시 안으로 이전</span></p><span class="chip">28년 예정</span></div>
     <div><span class="ic">🌏</span><p><b>국제학교 애니라이트스쿨</b><span>유치원~고등 과정</span></p><span class="chip">30년 목표</span></div>
   </div>
@@ -275,7 +370,7 @@
 </section>
 
 <section class="blk">
-  <div class="no"><i>6</i>가기 전 체크</div>
+  <div class="no"><i>9</i>가기 전 체크</div>
   <h2>모델하우스 가기 전에<br/><em>이 4가지</em>는 꼭 보세요</h2>
   <ul class="chk">
     <li><p><b>3년은 직접 살아야 해요</b><span>입주가 시작된 뒤 3년 안에 들어가서, 이어서 3년을 살아야 해요. 전세만 놓을 생각이라면 맞지 않아요.</span></p></li>
@@ -283,6 +378,15 @@
     <li><p><b>이미 지난 중도금 날짜</b><span>처음 일정에는 1차 중도금이 2026년 11월 19일이었어요. 지금 계약하면 언제, 얼마를 내는지 먼저 확인하세요.</span></p></li>
     <li><p><b>기금 대출 7,500만원</b><span>잔금에 나라 기금 대출 7,500만원이 들어 있어요. 이어받을지, 갚을지에 따라 입주 때 필요한 돈이 달라져요.</span></p></li>
   </ul>
+  <div class="ask">
+    <b>모델하우스에서 이렇게 물어보세요</b>
+    <p>“지금 남은 동과 층을 전부 보여주세요.”</p>
+    <p>“이미 지난 중도금은 언제, 얼마를 내나요?”</p>
+    <p>“중도금 대출은 어느 은행이고, 제 조건으로도 되나요?”</p>
+    <p>“기금 대출 7,500만원을 안 갚으면 잔금 대출은 얼마까지 되나요?”</p>
+    <p>“방금 말씀하신 조건이 계약서 어디에 적혀 있나요?”</p>
+  </div>
+  <p class="fine">직접 확인하는 곳: 공고문은 <a href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈</a>, 주변 아파트가 실제로 팔린 값은 <a href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가</a>에서 볼 수 있어요.</p>
 </section>
 
 <section class="blk">
@@ -394,6 +498,27 @@
       btn.disabled = false; btn.textContent = LABEL;
     }
   });
+})();
+</script>
+<script>
+(() => {
+  // 분양가(만원), 확장비(천원): 2026년 입주자모집공고문
+  const FL = ['1층','2층','3층','4층','5층 이상'], P84 = [50673,51212,52290,53368,53908];
+  const D = {'74A':[[44698,45174,46125,47076,47552],6477],'74B':[[44776,45253,46205,47158,47635],6636],'84A':[P84,7076],'84B':[P84,7170],'84C':[[54150],7880]};
+  const $ = id => document.getElementById(id);
+  const won = k => { // 천원 단위 → 글자
+    k = Math.floor(k + 1e-6); const e = Math.floor(k / 100000), m = Math.floor(k % 100000 / 10), c = k % 10;
+    return [e ? e + '억' : '', (m ? m.toLocaleString() : '') + (m ? '만' : ''), c ? c + '천' : ''].filter(Boolean).join(' ') + '원';
+  };
+  const floors = () => { $('cF').innerHTML = ($('cT').value === '84C' ? ['26층'] : FL).map((f, i) => `<option value="${i}">${f}</option>`).join(''); };
+  const draw = () => {
+    const [p, ex] = D[$('cT').value], v = p[$('cF').value] * 10, dep = v * .05;
+    $('c0').textContent = won(v); $('c2').textContent = won(dep); $('c3').textContent = won(dep - 5000);
+    $('c4').textContent = won(ex); $('c5').textContent = won(v + ex);
+    $('c1').textContent = '약 ' + Math.round((5000 + ex * .1) / 10) + '만원'; $('c1s').textContent = `1차 계약금 500만원 + 확장비 10% ${(ex / 100).toFixed(1).replace('.0', '')}만원`;
+  };
+  $('cT').addEventListener('change', () => { floors(); draw(); }); $('cF').addEventListener('change', draw);
+  floors(); draw();
 })();
 </script>
 </body>
