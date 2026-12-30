@@ -30,6 +30,13 @@ window.PAGES = {
   ],
   free: [
     {
+      link: "free/renewal-right/",
+      photo: "",
+      badge: "무료자료 · 총정리",
+      title: "갱신요구권 총정리",
+      desc: "언제 쓰는지, 언제 거절되는지, 집주인이 바뀌면 어떻게 되는지 쉽게 모았어요. 보낼 문자도 담았어요."
+    },
+    {
       link: "free/house-tax-check/",
       photo: "",
       badge: "무료자료 · 확인표",
