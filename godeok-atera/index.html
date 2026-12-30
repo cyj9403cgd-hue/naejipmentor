@@ -195,6 +195,14 @@
   .fit p{font-size:13.5px;margin-top:5px}
   .ask{background:var(--mint);border-radius:14px;padding:15px;margin-top:14px} .ask b{font-size:15px;font-weight:900;color:var(--green)}
   .ask p{font-size:14.5px;margin-top:8px} .fine a{text-decoration:underline;font-weight:700}
+  .first{border:2.5px solid var(--orange)} .fl{font-size:15px;margin-top:12px;color:var(--sub)}
+  .fs{list-style:none;counter-reset:f;display:grid;gap:14px;margin-top:18px}
+  .fs li{counter-increment:f;position:relative;padding-left:42px} .fs li:before{content:counter(f);position:absolute;left:0;top:2px;width:29px;height:29px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+  .fs b{display:block;font-size:16px;font-weight:900} .fs span{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+  .best{background:var(--orange-soft);border-radius:16px;padding:18px;margin-top:16px} .best b{display:block;font-size:20px;line-height:1.35;font-weight:900;color:var(--orange)} .best span{display:block;font-size:14.5px;margin-top:8px}
+  .fl strong{color:var(--ink)}
+  .fb{display:grid;gap:8px;margin-top:20px} .fb a{text-align:center;font-weight:900;font-size:16px;border-radius:14px;padding:15px}
+  .fb .c1{background:var(--orange);color:#fff} .fb .c2{border:2px solid var(--orange);color:var(--orange)}
 </style>
 </head>
 <body>
@@ -314,9 +322,24 @@
   <p class="fine">각 단지의 2026년 모집공고에 나온 전용 84A 가격이에요. 엘리스트 = 힐스테이트 고덕엘리스트, 수자인 = 수자인풍경채. 확장비와 옵션은 빠졌고 위치·층·마감·계약 조건은 서로 달라요. 1층만 보면 엘리스트 A65의 84B가 4억 9,464만원으로 아테라 84㎡ 1층(5억 673만원)보다 낮아요.</p>
 </section>
 
+<section class="blk first" id="first">
+  <div class="no"><i>!</i>가기 전에 먼저</div>
+  <h2>같은 모델하우스라도<br/><em>상담사를 잘 만나야</em> 해요</h2>
+  <p class="fl">그냥 가면 누가 상담해 줄지 알 수 없어요. 가기 전에 저에게 먼저 연락 주세요.</p>
+  <div class="best"><b>가장 일 잘하고<br/>믿을 만한 상담사님으로<br/>연결해 드려요</b><span>여러 상담사님 가운데 제가 골라서 연결하고, 방문 시간까지 잡아드려요.</span></div>
+  <p class="fl"><strong>연결하기 전에 이것도 확인해 드려요</strong></p>
+  <ol class="fs">
+    <li><b>남은 층</b><span>원하는 타입과 층이 남았는지 먼저 알아봐서 헛걸음을 줄여드려요.</span></li>
+    <li><b>필요한 돈</b><span>계약금부터 입주할 때 낼 돈까지 미리 정리해 드려요.</span></li>
+    <li><b>다른 단지와 비교</b><span>고덕 새 아파트 7곳을 함께 보고, 맞지 않으면 맞지 않는다고 말씀드려요.</span></li>
+  </ol>
+  <div class="fb"><a class="c1" href="tel:01029778542">📞 믿을 만한 상담사 연결받기</a><a class="c2" href="sms:01029778542?body=%EA%B3%A0%EB%8D%95%20%EC%95%84%ED%85%8C%EB%9D%BC%20%EB%82%A8%EC%9D%80%20%EC%B8%B5%EC%9D%B4%20%EA%B6%81%EA%B8%88%ED%95%B4%EC%9A%94">💬 문자로 남은 층 물어보기</a></div>
+  <p class="fine">대표공인중개사 최다연 · 010-2977-8542<br/>상담도 연결도 무료예요. 비용은 분양하는 쪽에서 부담하니 편하게 물어보세요.</p>
+</section>
+
 <section class="blk dark">
   <div class="no" style="color:#FFC24B"><i style="background:#FFC24B;color:var(--green)">6</i>계약 조건</div>
-  <h2>계약할 때 내는 돈은<br/><em>500만원</em>이에요</h2>
+  <h2>1차 계약금은<br/><em>500만원</em>이에요</h2>
   <div class="choose">
     <div class="opt">
       <div class="h"><b>계약금</b><span>집값의 5%</span></div>
