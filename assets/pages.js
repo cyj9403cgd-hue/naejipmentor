@@ -12,6 +12,14 @@
 window.PAGES = {
   bunyang: [
     {
+      link: "godeok-atera/",
+      photo: "godeok-atera/img/hero.jpg",
+      badge: "평택 고덕신도시 · 2028년 10월 입주 예정",
+      title: "고덕신도시 아테라",
+      price: "30평 4억원대",
+      desc: "630세대 새 아파트. 계약할 때 500만원, 청약통장 없이. 모델하우스 가기 전에 먼저 상담해 드려요."
+    },
+    {
       link: "braincity-miraedo/",
       photo: "braincity-miraedo/img/hero.jpg",
       badge: "평택 브레인시티 · 2028년 7월 입주 예정",
